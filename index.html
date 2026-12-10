@@ -1,0 +1,1583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Darchei Noam Building Survey</title>
+<meta name="description" content="Live results of the Congregation Darchei Noam Building Expansion Survey.">
+<style>
+  :root {
+    --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-anthropic-serif: Georgia, "Times New Roman", serif;
+    --page-bg: #f6f7f9;
+    --color-fg: #1b1f24;
+    --color-fg-muted: #5a6370;
+    --color-panel: #ffffff;
+    --color-border-line: #e2e5ea;
+    --color-warn: #9a5b00;
+    --color-bad: #c0392b;
+    --cds-text-secondary: #5a6370;
+    --cds-font-size-title: 1.75rem;
+    --cds-font-size-heading: 1.0625rem;
+    --cds-font-size-body: 0.9375rem;
+    --cds-font-size-caption: 0.8125rem;
+    --cds-font-weight-medium: 600;
+    --cds-gap-xs: 0.25rem;
+    --cds-gap-sm: 0.5rem;
+    --cds-gap-md: 1rem;
+    --cds-gap-lg: 1.5rem;
+    --cds-pad-xs: 0.25rem;
+    --cds-pad-sm: 0.5rem;
+    --cds-pad-md: 0.75rem;
+    --cds-pad-lg: 1.25rem;
+    --cds-radius: 8px;
+    --cds-chart-grid: #e9ecf0;
+    --cds-chart-axis: #b8bfc9;
+    --cds-chart-muted: #a7afba;
+    --cds-chart-status-critical: #c2412d;
+    --cds-surface-popover: #ffffff;
+    --cds-border: #d5dae1;
+    --cds-shadow-popover: 0 4px 16px rgba(20, 24, 31, 0.12);
+    --cds-dur-slow: 300ms;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page-bg: #121418;
+      --color-fg: #e8eaee;
+      --color-fg-muted: #a3abb7;
+      --color-panel: #1b1e24;
+      --color-border-line: #2e333b;
+      --color-warn: #f0b45a;
+      --color-bad: #ef6b5b;
+      --cds-text-secondary: #a3abb7;
+      --cds-chart-grid: #2a2f37;
+      --cds-chart-axis: #4a515c;
+      --cds-chart-muted: #6b7380;
+      --cds-chart-status-critical: #ef7a63;
+      --cds-surface-popover: #22262d;
+      --cds-border: #3a4049;
+      --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.5);
+      color-scheme: dark;
+    }
+  }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--page-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+  .dn-wrap { max-width: 75rem; margin: 0 auto; padding: 2rem 2rem 3rem; }
+  @media (max-width: 40rem) { .dn-wrap { padding: 1.25rem 1rem 2.5rem; } }
+  .dn-updated { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .dn-foot { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .dash-skeleton { position: relative; }
+  .dash-skeleton:empty { min-height: 1.2em; border-radius: var(--cds-radius); background: var(--cds-chart-grid); }
+  .dn-tile-value.dash-skeleton { color: transparent; background: var(--cds-chart-grid); border-radius: var(--cds-radius); }
+
+  .dn { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+  .dn-head { display: flex; flex-direction: column; gap: var(--cds-gap-xs); }
+  .dn-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .dn-take { margin: 0; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); max-width: 70ch; }
+  .dn-take b, .dn-sentence b { color: var(--color-fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .dn-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--cds-gap-md); }
+  .dn-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .dn-tile-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .dn-tile-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; min-height: 1.3em; }
+  .dn-tile-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .dn-tabs { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); border-bottom: 1px solid var(--color-border-line); }
+  .dn-tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: var(--cds-pad-sm) var(--cds-pad-md); font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); cursor: pointer; }
+  .dn-tab[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .dn-tab:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .dn-page { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+  .dn-section-title { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .dn-section-note { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); max-width: 75ch; }
+  .dn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--cds-gap-md); }
+  .dn-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+  .dn-card-wide { grid-column: 1 / -1; }
+  .dn-card-title { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .dn-card-note { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .dn-bars { position: relative; display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-height: 6rem; }
+  .dn-bar-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--cds-gap-sm); align-items: baseline; }
+  .dn-bar-label { font-size: var(--cds-font-size-caption); color: var(--color-fg); min-width: 0; overflow-wrap: anywhere; display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); align-items: baseline; }
+  .dn-bar-value { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dn-track { grid-column: 1 / -1; height: 10px; border-radius: var(--cds-radius); background: var(--cds-chart-grid); display: flex; overflow: hidden; }
+  .dn-seg { height: 100%; }
+  .dn-chip { font-size: var(--cds-font-size-caption); color: var(--color-warn); border: 1px solid currentColor; border-radius: 999px; padding: 0 var(--cds-pad-xs); line-height: 1.5; white-space: nowrap; }
+  .dn-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); margin: 0; padding: 0; list-style: none; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .dn-legend li { display: flex; align-items: center; gap: var(--cds-gap-xs); }
+  .dn-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+  .dn-key-1 { background: var(--cds-chart-status-critical); }
+  .dn-key-2 { background: var(--cds-chart-status-critical); opacity: .45; }
+  .dn-key-muted { background: var(--cds-chart-muted); }
+  .dn-key-main { background: var(--dn-c0, var(--color-fg)); }
+  .dn-key-main-light { background: var(--dn-c0, var(--color-fg)); opacity: .45; }
+  .dn-base { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+  .dn-chart { position: relative; min-height: 220px; }
+  .dn-chart svg { display: block; }
+  .dn-tip { position: absolute; z-index: 2; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg); max-width: 16rem; }
+  .dn-tip-head { color: var(--cds-text-secondary); }
+  .dn-table-wrap { max-height: 22rem; overflow: auto; }
+  .dn-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .dn-table th { position: sticky; top: 0; background: var(--color-panel); text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
+  .dn-table td { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
+  .dn-table .dn-num { text-align: right; }
+  .dn-sentence { margin: 0; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
+  .dn-sentences { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+  .dn-failed { display: flex; align-items: center; justify-content: center; gap: var(--cds-gap-xs); min-height: inherit; width: 100%; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .dn-failed-dot { width: .375rem; height: .375rem; border-radius: 50%; background: var(--color-bad); }
+  .dn [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+  .dn-stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cds-gap-md); }
+  @media (max-width: 48rem) { .dn-stories { grid-template-columns: minmax(0, 1fr); } }
+  .dn-story { gap: var(--cds-gap-md); }
+  .dn-story .dn-sentence { line-height: 1.55; }
+  .dn-story-comments { margin: 0; padding-top: var(--cds-pad-sm); border-top: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .dn-story-comments b { color: var(--color-fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .dn-filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); align-items: flex-end; }
+  .dn-filter { display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); min-width: 0; max-width: 100%; }
+  .dn-filter-grow { flex: 1 1 14rem; }
+  .dn-filter select, .dn-filter input { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); max-width: 100%; }
+  .dn-clear { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: none; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); cursor: pointer; }
+  .dn-clear:focus-visible, .dn-theme-row:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .dn-theme-row { cursor: pointer; border-radius: var(--cds-radius); padding: var(--cds-pad-xs); margin: calc(-1 * var(--cds-pad-xs)); }
+  .dn-theme-row:hover { background: var(--cds-chart-grid); }
+  .dn-theme-row.is-picked { outline: 1px solid var(--color-fg); }
+  .dn-theme-desc { grid-column: 1 / -1; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .dn-theme-quote { grid-column: 1 / -1; font-size: var(--cds-font-size-caption); color: var(--color-fg); font-style: italic; }
+  .dn-table-tall { max-height: 36rem; }
+  .dn-comments .dn-comment { white-space: pre-line; min-width: 14rem; }
+  .dn-comments .dn-nowrap { white-space: nowrap; }
+  .dn-comments .dn-tags { min-width: 8rem; }
+  .dn-muted { color: var(--color-fg-muted); }
+  .dn-comments td { vertical-align: top; }
+  .dn-story-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--cds-gap-md); }
+  .dn-tile-prefix { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
+  #card-themes .dn-bars { max-width: 60rem; }
+  .dn-theme-hint { grid-column: 1 / -1; font-size: var(--cds-font-size-caption); color: var(--color-fg); text-decoration: underline; text-underline-offset: 2px; }
+  .dn-theme-comments { padding: 0 0 var(--cds-pad-sm) var(--cds-pad-md); border-left: 2px solid var(--color-border-line); margin-left: var(--cds-pad-xs); }
+  .dn-theme-comments ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--cds-gap-sm); max-height: 32rem; overflow: auto; }
+  .dn-theme-comments li { display: flex; flex-direction: column; gap: 2px; padding: var(--cds-pad-xs) 0 var(--cds-gap-sm); border-bottom: 1px solid var(--color-border-line); }
+  .dn-cmt-text { margin: 0; font-size: var(--cds-font-size-body); color: var(--color-fg); white-space: pre-line; overflow-wrap: anywhere; }
+  .dn-cmt-meta { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .dn [hidden] { display: none !important; }
+  .dn-reader { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: flex-start; }
+  .dn-story-side { flex: 1 1 15rem; min-width: 0; display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+  .dn-story-order { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .dn-story-nav { min-width: 0; display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+  .dn-story-panel { flex: 999 1 32rem; min-width: 0; display: flex; flex-direction: column; }
+  .dn-story-tab { appearance: none; font: inherit; text-align: left; cursor: pointer; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); min-height: 44px; display: flex; flex-direction: column; gap: 2px; }
+  .dn-story-tab:hover { border-color: var(--color-fg-muted); }
+  .dn-story-tab[aria-selected="true"] { border-color: var(--color-fg); box-shadow: 0 0 0 1px var(--color-fg); }
+  .dn-story-tab:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .dn-story-tab-title { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+  .dn-story-tab-stat { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .dn-story-tab-stat b { color: var(--color-fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .dn-story-panel .dn-story-body { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+  .dn-story-panel .dn-sentence { max-width: 72ch; }
+  .dn-x-try { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+  .dn-x-try-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .dn-x-chip { appearance: none; font: inherit; font-size: var(--cds-font-size-caption); text-align: left; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 999px; padding: var(--cds-pad-xs) var(--cds-pad-md); min-height: 36px; cursor: pointer; }
+  .dn-x-chip:hover { border-color: var(--color-fg-muted); }
+  .dn-x-chip:focus-visible, .dn-x-scroll:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .dn-x-controls .dn-filter { flex: 1 1 13rem; }
+  .dn-x-controls .dn-x-wide { flex: 2 1 20rem; }
+  .dn-x-controls select, .dn-x-controls input { width: 100%; min-height: 40px; }
+  .dn-x-controls .dn-clear { min-height: 40px; }
+  .dn-x-result { position: relative; display: flex; flex-direction: column; gap: var(--cds-gap-md); min-height: 6rem; }
+  .dn-x-head { display: flex; flex-direction: column; gap: 2px; }
+  .dn-x-title { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+  .dn-x-sub { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .dn-x-derived .dn-bar-label { font-weight: var(--cds-font-weight-medium); }
+  .dn-x-scroll { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .dn-x-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .dn-x-table th, .dn-x-table td { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); text-align: left; vertical-align: bottom; }
+  .dn-x-table tbody th, .dn-x-table tbody td { vertical-align: top; }
+  .dn-x-swipe { display: none; margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .dn-x-table thead th { min-width: 6.5rem; font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
+  .dn-x-table thead th > span { display: block; }
+  .dn-x-table thead .dn-chip { display: inline-block; margin-top: 2px; font-weight: 400; }
+  .dn-x-n { font-weight: 400; color: var(--color-fg-muted); }
+  .dn-x-table tbody th { min-width: 10rem; max-width: 18rem; font-weight: 400; color: var(--color-fg); }
+  .dn-x-table tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--color-panel); }
+  .dn-x-table tr.is-derived > * { font-weight: var(--cds-font-weight-medium); border-bottom-width: 2px; }
+  .dn-x-table tr.is-aside > * { color: var(--color-fg-muted); }
+  .dn-x-table tbody tr:last-child > * { border-bottom: 0; }
+  .dn-x-cell { display: flex; flex-direction: column; gap: 3px; min-width: 4.5rem; }
+  .dn-x-val { color: var(--color-fg); }
+  .dn-x-bar { display: block; height: 6px; border-radius: 3px; background: var(--cds-chart-grid); overflow: hidden; }
+  .dn-x-bar i { display: block; height: 100%; border-radius: 3px; background: var(--dn-c0, currentColor); }
+  .dn-x-table .is-base .dn-x-bar i { background: var(--cds-chart-muted); }
+  .dn-x-notes { margin: 0; padding-left: 1.1rem; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); display: flex; flex-direction: column; gap: 2px; max-width: 80ch; }
+  @media (max-width: 48rem) {
+    .dn-story-side { flex-basis: 100%; }
+    .dn-story-nav { flex-direction: row; overflow-x: auto; padding-bottom: var(--cds-pad-xs); }
+    .dn-story-tab { flex: 0 0 13rem; }
+    .dn-x-swipe { display: block; }
+    .dn-x-table tbody th { min-width: 7.5rem; max-width: 9rem; }
+    .dn-x-table thead th { min-width: 5.5rem; }
+    .dn-x-cell { min-width: 3.5rem; }
+  }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+</head>
+<body>
+<div class="dn-wrap">
+<div class="dn">
+  <header class="dn-head" id="overview">
+    <h2 class="dn-title">Building Expansion Survey responses</h2>
+    <p class="dn-take"><b data-draw="num" data-source="totals" data-field="total" data-row="0" data-fmt="int">—</b> responses so far, <b data-draw="num" data-source="totals" data-field="membersShare" data-row="0" data-fmt="pct">—</b> of them from members. Groups with few responses are tagged in the breakdowns. The survey closes Sunday night, November 8.</p>
+    <p class="dn-updated" id="dn-updated" aria-live="polite">Loading the latest responses…</p>
+  </header>
+
+  <div class="dn-tiles">
+    <div class="dn-tile" id="tile-total">
+      <span class="dn-tile-label">Total responses</span>
+      <span class="dn-tile-value dash-skeleton" data-draw="num" data-source="totals" data-field="total" data-row="0" data-fmt="int">—</span>
+      <span class="dn-tile-note">One per adult</span>
+    </div>
+    <div class="dn-tile" id="tile-members">
+      <span class="dn-tile-label">Members</span>
+      <span class="dn-tile-value dash-skeleton" data-draw="num" data-source="totals" data-field="members" data-row="0" data-fmt="int">—</span>
+      <span class="dn-tile-note">Answered "I am a member"</span>
+    </div>
+    <div class="dn-tile" id="tile-nonmembers">
+      <span class="dn-tile-label">Non-members and former members</span>
+      <span class="dn-tile-value dash-skeleton" data-draw="num" data-source="totals" data-field="nonMembers" data-row="0" data-fmt="int">—</span>
+      <span class="dn-tile-note">Regular, occasional and former</span>
+    </div>
+    <div class="dn-tile" id="tile-kids">
+      <span class="dn-tile-label">Children at home (estimate)</span>
+      <span class="dn-tile-value"><span class="dn-tile-prefix">About</span> <span class="dash-skeleton" data-draw="num" data-source="totals" data-field="kidsRounded" data-row="0" data-fmt="int">—</span></span>
+      <span class="dn-tile-note">About <b data-draw="num" data-source="totals" data-field="bmRounded" data-row="0" data-fmt="int">—</b> bar and bat mitzvahs likely in the next ten years</span>
+    </div>
+  </div>
+
+  <nav class="dn-tabs" role="tablist" aria-label="Dashboard pages">
+    <button class="dn-tab" role="tab" id="tab-responding" data-tab="responding" aria-controls="responding" aria-selected="true" type="button">Who's responding</button>
+    <button class="dn-tab" role="tab" id="tab-readout" data-tab="readout" aria-controls="readout" aria-selected="false" type="button">What we're hearing</button>
+    <button class="dn-tab" role="tab" id="tab-comments" data-tab="comments" aria-controls="comments" aria-selected="false" type="button">Comments</button>
+    <button class="dn-tab" role="tab" id="tab-fund" data-tab="fund" aria-controls="fund" aria-selected="false" type="button">Building fund</button>
+    <button class="dn-tab" role="tab" id="tab-explore" data-tab="explore" aria-controls="explore" aria-selected="false" type="button">Explore</button>
+  </nav>
+
+  <section class="dn-page" id="responding" role="tabpanel" aria-labelledby="tab-responding">
+    <article class="dn-card" id="card-daily">
+      <h3 class="dn-card-title">Responses by day</h3>
+      <p class="dn-card-note">Each bar counts the responses submitted that day, by the time Jotform records.</p>
+      <div class="dn-chart" data-draw="daily" data-source="daily"></div>
+    </article>
+
+    <h3 class="dn-section-title" id="breakdowns">Who has responded</h3>
+    <p class="dn-section-note">Share of all responses in each group. A <span class="dn-chip">Few responses</span> tag marks a group with fewer than <b data-draw="num" data-source="totals" data-field="threshold" data-row="0" data-fmt="int">—</b> responses, a prompt to consider direct outreach. "Prefer not to say" is never tagged.</p>
+    <div class="dn-grid">
+      <article class="dn-card" id="card-membership">
+        <h4 class="dn-card-title">Membership</h4>
+        <div class="dn-bars dash-skeleton" data-draw="who" data-dim="Membership" data-source="who"></div>
+      </article>
+      <article class="dn-card" id="card-gender">
+        <h4 class="dn-card-title">Gender</h4>
+        <p class="dn-card-note">With one response per adult, a big gap here suggests one spouse is answering for the household.</p>
+        <div class="dn-bars dash-skeleton" data-draw="who" data-dim="Gender" data-source="who"></div>
+      </article>
+      <article class="dn-card" id="card-age">
+        <h4 class="dn-card-title">Age</h4>
+        <div class="dn-bars dash-skeleton" data-draw="who" data-dim="Age" data-source="who"></div>
+      </article>
+      <article class="dn-card" id="card-kids">
+        <h4 class="dn-card-title">Children at home</h4>
+        <p class="dn-card-note">People can pick more than one age group, so shares add up to more than 100%.</p>
+        <div class="dn-bars dash-skeleton" data-draw="who" data-dim="Children at home" data-source="who"></div>
+      </article>
+      <article class="dn-card" id="card-minyan">
+        <h4 class="dn-card-title">Usual Shabbat morning minyan</h4>
+        <div class="dn-bars dash-skeleton" data-draw="who" data-dim="Usual minyan" data-source="who"></div>
+      </article>
+      <article class="dn-card" id="card-freq">
+        <h4 class="dn-card-title">Shabbat mornings a month at Darchei Noam</h4>
+        <div class="dn-bars dash-skeleton" data-draw="who" data-dim="Shabbat mornings a month" data-source="who"></div>
+      </article>
+      <article class="dn-card" id="card-tenure">
+        <h4 class="dn-card-title">Years in the community</h4>
+        <div class="dn-bars dash-skeleton" data-draw="who" data-dim="Years in community" data-source="who"></div>
+      </article>
+      <article class="dn-card" id="card-walk">
+        <h4 class="dn-card-title">Walk to shul</h4>
+        <div class="dn-bars dash-skeleton" data-draw="who" data-dim="Walk" data-source="who"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="dn-page" id="readout" role="tabpanel" aria-labelledby="tab-readout" hidden>
+    <p class="dn-section-note">Each story pulls together the questions about one part of the building, plus the written comments on the same topic. Pick a story to read it; the full results for every question follow below. Problem ratings count only the people each item applies to, and the numbers will shift until the survey closes.</p>
+    <div class="dn-reader">
+      <div class="dn-story-side">
+        <p class="dn-story-order">Building areas are listed by how many people rate each one essential or very important.</p>
+      <div class="dn-story-nav" role="tablist" aria-label="Stories" aria-orientation="vertical" data-draw="story-order" data-source="importance">
+        <button type="button" class="dn-story-tab" role="tab" id="st-overall" data-story="overall" aria-controls="story-overall" aria-selected="true">
+          <span class="dn-story-tab-title">Across the building</span>
+        </button>
+        <button type="button" class="dn-story-tab" role="tab" id="st-social-hall" data-story="social-hall" aria-controls="story-social-hall" aria-selected="false">
+          <span class="dn-story-tab-title">Social hall and simchas</span>
+        </button>
+        <button type="button" class="dn-story-tab" role="tab" id="st-sanctuary" data-story="sanctuary" aria-controls="story-sanctuary" aria-selected="false">
+          <span class="dn-story-tab-title">Sanctuary and davening</span>
+        </button>
+        <button type="button" class="dn-story-tab" role="tab" id="st-youth" data-story="youth" aria-controls="story-youth" aria-selected="false">
+          <span class="dn-story-tab-title">Youth and young families</span>
+        </button>
+        <button type="button" class="dn-story-tab" role="tab" id="st-access" data-story="access" aria-controls="story-access" aria-selected="false">
+          <span class="dn-story-tab-title">Safety, access and getting around</span>
+        </button>
+        <button type="button" class="dn-story-tab" role="tab" id="st-fund" data-story="fund" aria-controls="story-fund" aria-selected="false">
+          <span class="dn-story-tab-title">Building fund and communication</span>
+        </button>
+      </div>
+      </div>
+      <div class="dn-story-panel">
+      <article class="dn-card dn-story" id="story-overall" role="tabpanel" aria-labelledby="st-overall">
+        <h3 class="dn-card-title">Across the building</h3>
+        <div class="dn-story-body">
+          <p class="dn-sentence"><b data-draw="num" data-source="story" data-field="crowdChanged" data-row="0" data-fmt="pct">—</b> say crowding or lack of space led them to skip, leave early or change plans for davening, kiddush or a program at least sometimes in the past year, including <b data-draw="num" data-source="story" data-field="crowdOften" data-row="0" data-fmt="pct">—</b> who say often. The question covers all three, so this figure isn't tied to one space.</p>
+          <p class="dn-sentence"><b data-draw="num" data-source="story" data-field="roomOutcome" data-row="0" data-fmt="pct">—</b> chose room for more members and families to join as one of the outcomes that matter most (#<b data-draw="num" data-source="story" data-field="roomOutcomeRank" data-row="0" data-fmt="int">—</b> of <b data-draw="num" data-source="story" data-field="outcomeCount" data-row="0" data-fmt="int">—</b>). Among non-members, <b data-draw="num" data-source="story" data-field="crowdedReason" data-row="0" data-fmt="int">—</b> of the <b data-draw="num" data-source="story" data-field="whyNotBase" data-row="0" data-fmt="int">—</b> who said why they haven't joined cited a building that feels too crowded or short on space, and <b data-draw="num" data-source="story" data-field="joinLikely" data-row="0" data-fmt="int">—</b> of <b data-draw="num" data-source="story" data-field="joinBase" data-row="0" data-fmt="int">—</b> would be very or somewhat likely to join if there were more space.</p>
+        </div>
+      </article>
+
+      <article class="dn-card dn-story" id="story-social-hall" role="tabpanel" aria-labelledby="st-social-hall" hidden>
+        <h3 class="dn-card-title">Social hall and simchas</h3>
+        <p class="dn-sentence"><b data-draw="num" data-source="story" data-field="kiddushGo" data-row="0" data-fmt="pct">—</b> say their family goes to kiddush in the Social Hall on a typical Shabbat. Of those it applies to, <b data-draw="num" data-source="story" data-field="shKiddush" data-row="0" data-fmt="pct">—</b> call crowding there a major problem, #<b data-draw="num" data-source="story" data-field="shKiddushRank" data-row="0" data-fmt="int">—</b> of the <b data-draw="num" data-source="story" data-field="problemCount" data-row="0" data-fmt="int">—</b> building problems, and <b data-draw="num" data-source="story" data-field="shNoise" data-row="0" data-fmt="pct">—</b> say the same about the noise (#<b data-draw="num" data-source="story" data-field="shNoiseRank" data-row="0" data-fmt="int">—</b>). Not enough space to host simchas and events is #<b data-draw="num" data-source="story" data-field="simchaSpaceRank" data-row="0" data-fmt="int">—</b> (<b data-draw="num" data-source="story" data-field="simchaSpace" data-row="0" data-fmt="pct">—</b>).</p>
+        <p class="dn-sentence">In the priority questions, <b data-draw="num" data-source="story" data-field="shTop3" data-row="0" data-fmt="pct">—</b> put the social hall, kiddush and simcha space in their top three, and <b data-draw="num" data-source="story" data-field="shImportant" data-row="0" data-fmt="pct">—</b> rate it essential or very important. Being able to host simchas and events at the shul is the #<b data-draw="num" data-source="story" data-field="simchaOutcomeRank" data-row="0" data-fmt="int">—</b> outcome (<b data-draw="num" data-source="story" data-field="simchaOutcome" data-row="0" data-fmt="pct">—</b>).</p>
+        <p class="dn-sentence">Looking ahead, <b data-draw="num" data-source="story" data-field="bm10" data-row="0" data-fmt="pct">—</b> expect a bar or bat mitzvah in their family in the next ten years, and <b data-draw="num" data-source="story" data-field="rentLikely" data-row="0" data-fmt="pct">—</b> would be very or somewhat likely to use or rent a larger event space for a private simcha or event. Of the <b data-draw="num" data-source="story" data-field="hostElsewhere" data-row="0" data-fmt="int">—</b> who hosted a simcha somewhere other than Darchei Noam in the past three years, <b data-draw="num" data-source="story" data-field="hostSpaceN" data-row="0" data-fmt="int">—</b> said there wasn't enough space for their guests. Among the <b data-draw="num" data-source="story" data-field="guestBm" data-row="0" data-fmt="int">—</b> expecting a bar or bat mitzvah who gave a guest count, <b data-draw="num" data-source="story" data-field="guests150" data-row="0" data-fmt="pct">—</b> would need the social hall to hold 150 or more.</p>
+        <p class="dn-story-comments">In the comments: <b data-draw="num" data-source="story" data-field="cSocialHall" data-row="0" data-fmt="int">—</b> about kiddush or the social hall, <b data-draw="num" data-source="story" data-field="cSimchas" data-row="0" data-fmt="int">—</b> about hosting simchas.</p>
+      </article>
+
+      <article class="dn-card dn-story" id="story-sanctuary" role="tabpanel" aria-labelledby="st-sanctuary" hidden>
+        <h3 class="dn-card-title">Sanctuary and davening</h3>
+        <p class="dn-sentence"><b data-draw="num" data-source="story" data-field="mainTop3" data-row="0" data-fmt="pct">—</b> put the main sanctuary and davening spaces in their top three, and <b data-draw="num" data-source="story" data-field="mainImportant" data-row="0" data-fmt="pct">—</b> rate them essential or very important. As an outcome, a better davening experience is #<b data-draw="num" data-source="story" data-field="davenOutcomeRank" data-row="0" data-fmt="int">—</b> of <b data-draw="num" data-source="story" data-field="outcomeCount" data-row="0" data-fmt="int">—</b> (<b data-draw="num" data-source="story" data-field="davenOutcome" data-row="0" data-fmt="pct">—</b>).</p>
+        <p class="dn-sentence">Of those each item applies to, <b data-draw="num" data-source="story" data-field="main9" data-row="0" data-fmt="pct">—</b> call crowding at the 9:00 minyan a major problem (#<b data-draw="num" data-source="story" data-field="main9Rank" data-row="0" data-fmt="int">—</b>), <b data-draw="num" data-source="story" data-field="annex" data-row="0" data-fmt="pct">—</b> say the same of the 8:15 minyan in the Annex (#<b data-draw="num" data-source="story" data-field="annexRank" data-row="0" data-fmt="int">—</b>; it applies to <b data-draw="num" data-source="story" data-field="annexBase" data-row="0" data-fmt="int">—</b> people), and <b data-draw="num" data-source="story" data-field="hallway" data-row="0" data-fmt="pct">—</b> flag noise and foot traffic in the hallway during the 9:00 minyan (#<b data-draw="num" data-source="story" data-field="hallwayRank" data-row="0" data-fmt="int">—</b>).</p>
+        <p class="dn-sentence">The women's section is in <b data-draw="num" data-source="story" data-field="womenTop3" data-row="0" data-fmt="pct">—</b> of top-three lists and rated essential or very important by <b data-draw="num" data-source="story" data-field="womenImportant" data-row="0" data-fmt="pct">—</b>. <b data-draw="num" data-source="story" data-field="womenMajor" data-row="0" data-fmt="pct">—</b> of those it applies to call its seating and sightlines a major problem.</p>
+        <p class="dn-sentence">On size, <b data-draw="num" data-source="story" data-field="seating50" data-row="0" data-fmt="pct">—</b> want 50% or 100% more seats than the roughly 190 today. Among the <b data-draw="num" data-source="story" data-field="whyBase" data-row="0" data-fmt="int">—</b> who gave a reason for davening elsewhere some weeks, <b data-draw="num" data-source="story" data-field="whyFamily" data-row="0" data-fmt="pct">—</b> cite family or friends there, <b data-draw="num" data-source="story" data-field="whyRoom" data-row="0" data-fmt="pct">—</b> not enough room or seats and <b data-draw="num" data-source="story" data-field="whyNoise" data-row="0" data-fmt="pct">—</b> noise during davening.</p>
+        <p class="dn-story-comments">In the comments: <b data-draw="num" data-source="story" data-field="cSanctuary" data-row="0" data-fmt="int">—</b> about sanctuary seating, <b data-draw="num" data-source="story" data-field="cAnnex" data-row="0" data-fmt="int">—</b> about the Annex, <b data-draw="num" data-source="story" data-field="cWomen" data-row="0" data-fmt="int">—</b> about the women's section, <b data-draw="num" data-source="story" data-field="cNoise" data-row="0" data-fmt="int">—</b> about noise and decorum during davening, <b data-draw="num" data-source="story" data-field="cBeitMidrash" data-row="0" data-fmt="int">—</b> asking for a beit midrash.</p>
+      </article>
+
+      <article class="dn-card dn-story" id="story-youth" role="tabpanel" aria-labelledby="st-youth" hidden>
+        <h3 class="dn-card-title">Youth and young families</h3>
+        <p class="dn-sentence"><b data-draw="num" data-source="story" data-field="kidsShare" data-row="0" data-fmt="pct">—</b> of respondents have children at home: <b data-draw="num" data-source="story" data-field="kidsUnder3" data-row="0" data-fmt="pct">—</b> have a child under 3 and <b data-draw="num" data-source="story" data-field="kidsK3" data-row="0" data-fmt="pct">—</b> a child in kindergarten through 3rd grade. On a typical Shabbat, <b data-draw="num" data-source="story" data-field="groupsShare" data-row="0" data-fmt="pct">—</b> say their family takes part in Groups and <b data-draw="num" data-source="story" data-field="totShare" data-row="0" data-fmt="pct">—</b> in Tot Shabbat.</p>
+        <p class="dn-sentence">Of those it applies to, <b data-draw="num" data-source="story" data-field="youthMajor" data-row="0" data-fmt="pct">—</b> call the lack of youth group space a major problem (#<b data-draw="num" data-source="story" data-field="youthRank" data-row="0" data-fmt="int">—</b> of <b data-draw="num" data-source="story" data-field="problemCount" data-row="0" data-fmt="int">—</b>). <b data-draw="num" data-source="story" data-field="youthTop3" data-row="0" data-fmt="pct">—</b> put dedicated youth and children's spaces in their top three, <b data-draw="num" data-source="story" data-field="youthImportant" data-row="0" data-fmt="pct">—</b> rate them essential or very important, and better facilities and programming for children and youth is the #<b data-draw="num" data-source="story" data-field="youthOutcomeRank" data-row="0" data-fmt="int">—</b> outcome (<b data-draw="num" data-source="story" data-field="youthOutcome" data-row="0" data-fmt="pct">—</b>).</p>
+        <p class="dn-sentence">Among the <b data-draw="num" data-source="story" data-field="whyBase" data-row="0" data-fmt="int">—</b> who gave a reason for davening elsewhere some weeks, <b data-draw="num" data-source="story" data-field="whyPrograms" data-row="0" data-fmt="pct">—</b> cite programming for their children.</p>
+        <p class="dn-story-comments">In the comments: <b data-draw="num" data-source="story" data-field="cYouth" data-row="0" data-fmt="int">—</b> about youth, groups and young families.</p>
+      </article>
+
+      <article class="dn-card dn-story" id="story-access" role="tabpanel" aria-labelledby="st-access" hidden>
+        <h3 class="dn-card-title">Safety, access and getting around</h3>
+        <p class="dn-sentence">Of those each item applies to, <b data-draw="num" data-source="story" data-field="accessMajor" data-row="0" data-fmt="pct">—</b> call getting into and around the building a major problem (#<b data-draw="num" data-source="story" data-field="accessRank" data-row="0" data-fmt="int">—</b> of <b data-draw="num" data-source="story" data-field="problemCount" data-row="0" data-fmt="int">—</b>), <b data-draw="num" data-source="story" data-field="restroomsMajor" data-row="0" data-fmt="pct">—</b> say the same of restrooms (#<b data-draw="num" data-source="story" data-field="restroomsRank" data-row="0" data-fmt="int">—</b>) and <b data-draw="num" data-source="story" data-field="coatMajor" data-row="0" data-fmt="pct">—</b> of coat room space (#<b data-draw="num" data-source="story" data-field="coatRank" data-row="0" data-fmt="int">—</b>).</p>
+        <p class="dn-sentence">Ease of movement is rated essential or very important by <b data-draw="num" data-source="story" data-field="easeImportant" data-row="0" data-fmt="pct">—</b>, and greater accessibility and ease of use is the #<b data-draw="num" data-source="story" data-field="accessOutcomeRank" data-row="0" data-fmt="int">—</b> outcome (<b data-draw="num" data-source="story" data-field="accessOutcome" data-row="0" data-fmt="pct">—</b>).</p>
+        <p class="dn-sentence">In the written comments, safety, accessibility and flow is the #<b data-draw="num" data-source="story" data-field="cSafetyRank" data-row="0" data-fmt="int">—</b> theme. Those comments raise stairs and split levels, wheelchair access, exits, hallway and coat room congestion, and children outside near the road.</p>
+        <p class="dn-story-comments">In the comments: <b data-draw="num" data-source="story" data-field="cSafety" data-row="0" data-fmt="int">—</b> about safety, accessibility and flow, <b data-draw="num" data-source="story" data-field="cComfort" data-row="0" data-fmt="int">—</b> about comfort and amenities.</p>
+      </article>
+
+      <article class="dn-card dn-story" id="story-fund" role="tabpanel" aria-labelledby="st-fund" hidden>
+        <h3 class="dn-card-title">Building fund and communication</h3>
+        <div class="dn-story-body">
+          <p class="dn-sentence">Only members answer the fund questions. <b data-draw="num" data-source="story" data-field="knewAsk" data-row="0" data-fmt="pct">—</b> knew about the $10,000 ask before the survey. <b data-draw="num" data-source="story" data-field="whyAgree" data-row="0" data-fmt="pct">—</b> agree they understand why the shul needs to expand, <b data-draw="num" data-source="story" data-field="trustAgree" data-row="0" data-fmt="pct">—</b> that they trust the leadership to make good decisions about the building, <b data-draw="num" data-source="story" data-field="whatAgree" data-row="0" data-fmt="pct">—</b> that they understand what the fund will pay for and <b data-draw="num" data-source="story" data-field="timelineAgree" data-row="0" data-fmt="pct">—</b> that the project will move forward on a reasonable timeline.</p>
+          <p class="dn-sentence">Asked what would make them more likely to give, <b data-draw="num" data-source="story" data-field="budgetDriver" data-row="0" data-fmt="pct">—</b> of members picked a clear budget and timeline (#<b data-draw="num" data-source="story" data-field="budgetDriverRank" data-row="0" data-fmt="int">—</b> of <b data-draw="num" data-source="story" data-field="driverCount" data-row="0" data-fmt="int">—</b>) and <b data-draw="num" data-source="story" data-field="plansDriver" data-row="0" data-fmt="pct">—</b> seeing the final plans and renderings (#<b data-draw="num" data-source="story" data-field="plansDriverRank" data-row="0" data-fmt="int">—</b>).</p>
+          <p class="dn-sentence">Among all respondents, <b data-draw="num" data-source="story" data-field="timelineUpdate" data-row="0" data-fmt="pct">—</b> want updates on the construction timeline (#<b data-draw="num" data-source="story" data-field="timelineUpdateRank" data-row="0" data-fmt="int">—</b> of <b data-draw="num" data-source="story" data-field="typeCount" data-row="0" data-fmt="int">—</b> kinds of update), and <b data-draw="num" data-source="story" data-field="emailChannel" data-row="0" data-fmt="pct">—</b> want dedicated email updates (#<b data-draw="num" data-source="story" data-field="emailChannelRank" data-row="0" data-fmt="int">—</b> of <b data-draw="num" data-source="story" data-field="channelCount" data-row="0" data-fmt="int">—</b> channels).</p>
+        </div>
+        <p class="dn-story-comments">In the comments: <b data-draw="num" data-source="story" data-field="cTransparency" data-row="0" data-fmt="int">—</b> asking for transparency, plans or updates, <b data-draw="num" data-source="story" data-field="cAffordability" data-row="0" data-fmt="int">—</b> about affordability or pressure to give, <b data-draw="num" data-source="story" data-field="cLeadership" data-row="0" data-fmt="int">—</b> about leadership and decision-making, <b data-draw="num" data-source="story" data-field="cFundraising" data-row="0" data-fmt="int">—</b> suggesting other ways to raise money.</p>
+      </article>
+      </div>
+    </div>
+
+    <h3 class="dn-section-title" id="current-building">The current building</h3>
+    <div class="dn-grid">
+      <article class="dn-card dn-card-wide" id="card-problems">
+        <h4 class="dn-card-title">Problems in the current building</h4>
+        <p class="dn-card-note">Share of the people each item applies to ("Doesn't apply to me" answers are left out), sorted by how many call it a major problem. "Overall" counts major and minor together.</p>
+        <ul class="dn-legend">
+          <li><span class="dn-key dn-key-1"></span>Major problem</li>
+          <li><span class="dn-key dn-key-2"></span>Minor problem</li>
+        </ul>
+        <div class="dn-bars dash-skeleton" data-draw="problems" data-source="problems"></div>
+      </article>
+      <article class="dn-card" id="card-crowding">
+        <h4 class="dn-card-title">How often crowding changed someone's plans</h4>
+        <p class="dn-card-note">In the past year: skipped, left early or changed plans for davening, kiddush or a program.</p>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Crowding changed plans" data-source="answers"></div>
+      </article>
+      <article class="dn-card" id="card-elsewhere">
+        <h4 class="dn-card-title">Where people daven when not at Darchei Noam</h4>
+        <p class="dn-card-note">Asked of anyone who isn't there every Shabbat. Write-ins are counted as Other.</p>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Davens elsewhere at" data-source="answers"></div>
+      </article>
+      <article class="dn-card" id="card-elsewhere-why">
+        <h4 class="dn-card-title">Why they daven elsewhere</h4>
+        <p class="dn-card-note">More than one answer allowed.</p>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Why elsewhere" data-source="answers"></div>
+      </article>
+    </div>
+
+    <h3 class="dn-section-title" id="priorities">Priorities for the expansion</h3>
+    <div class="dn-grid">
+      <article class="dn-card" id="card-top3">
+        <h4 class="dn-card-title">Top three areas to prioritize</h4>
+        <p class="dn-card-note">Each person picked three.</p>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Top three areas" data-source="answers"></div>
+      </article>
+      <article class="dn-card" id="card-importance">
+        <h4 class="dn-card-title">How important each space is</h4>
+        <ul class="dn-legend">
+          <li><span class="dn-key dn-key-main"></span>Essential</li>
+          <li><span class="dn-key dn-key-main-light"></span>Very important</li>
+        </ul>
+        <div class="dn-bars dash-skeleton" data-draw="importance" data-source="importance"></div>
+      </article>
+      <article class="dn-card" id="card-seating">
+        <h4 class="dn-card-title">Sanctuary seating needed</h4>
+        <p class="dn-card-note">Each option is measured against how many people the Main Sanctuary seats today.</p>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Sanctuary seating" data-source="answers"></div>
+      </article>
+      <article class="dn-card" id="card-outcomes">
+        <h4 class="dn-card-title">Outcomes that matter most</h4>
+        <p class="dn-card-note">Up to three per person.</p>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Outcomes" data-source="answers"></div>
+      </article>
+    </div>
+
+    <h3 class="dn-section-title" id="simchas">Simchas and events</h3>
+    <div class="dn-grid">
+      <article class="dn-card" id="card-guests">
+        <h4 class="dn-card-title">Guests the social hall would need to hold</h4>
+        <p class="dn-card-note">For someone to host a bar or bat mitzvah at Darchei Noam. Everyone was asked, including people not expecting one.</p>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Guests needed" data-source="answers"></div>
+      </article>
+      <article class="dn-card" id="card-rent">
+        <h4 class="dn-card-title">Would use or rent a larger event space</h4>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Would rent larger space" data-source="answers"></div>
+      </article>
+      <article class="dn-card" id="card-bm">
+        <h4 class="dn-card-title">Expect a bar or bat mitzvah in the next ten years</h4>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Bar/bat mitzvah in 10 years" data-source="answers"></div>
+      </article>
+      <article class="dn-card" id="card-hosted-where">
+        <h4 class="dn-card-title">Where people hosted simchas</h4>
+        <p class="dn-card-note">Of those who hosted in the past three years. More than one answer allowed.</p>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Hosted where" data-source="answers"></div>
+      </article>
+      <article class="dn-card" id="card-not-here">
+        <h4 class="dn-card-title">What kept people from hosting at Darchei Noam</h4>
+        <p class="dn-card-note">Of those who hosted somewhere else. Write-ins are counted as Other.</p>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Why not at Darchei Noam" data-source="answers"></div>
+      </article>
+    </div>
+
+    <h3 class="dn-section-title" id="nonmembers">Non-members</h3>
+    <div class="dn-grid">
+      <article class="dn-card" id="card-why-not">
+        <h4 class="dn-card-title">Why they aren't members</h4>
+        <p class="dn-card-note">More than one answer allowed. Write-ins are counted as Other.</p>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Why not a member" data-source="answers"></div>
+      </article>
+      <article class="dn-card" id="card-join">
+        <h4 class="dn-card-title">Would join if there were more space</h4>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Would join with more space" data-source="answers"></div>
+      </article>
+    </div>
+
+    <h3 class="dn-section-title" id="updates">Staying informed</h3>
+    <div class="dn-grid">
+      <article class="dn-card" id="card-channels">
+        <h4 class="dn-card-title">How people want updates</h4>
+        <p class="dn-card-note">More than one answer allowed.</p>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Update channels" data-source="answers"></div>
+      </article>
+      <article class="dn-card" id="card-update-types">
+        <h4 class="dn-card-title">Most useful kinds of updates</h4>
+        <p class="dn-card-note">Up to three per person.</p>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Update types" data-source="answers"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="dn-page" id="comments" role="tabpanel" aria-labelledby="tab-comments" hidden>
+    <p class="dn-section-note"><b data-draw="num" data-source="commentStats" data-field="total" data-row="0" data-fmt="int">—</b> written comments so far across four open questions. Claude reads each one and tags it with one or more themes, and new comments are tagged at each twice-daily refresh. Theme counts are a guide, not an exact measure.</p>
+
+    <div class="dn-filters">
+      <label class="dn-filter" for="cq-select">Question
+        <select id="cq-select" class="dn-cq">
+          <option value="">All questions</option>
+          <option value="Current building">Anything else about the current building</option>
+          <option value="One improvement">One improvement that would make the biggest difference</option>
+          <option value="Building fund">Questions or concerns about the building fund</option>
+          <option value="Anything else">Anything else to consider</option>
+        </select>
+      </label>
+    </div>
+
+    <article class="dn-card" id="card-themes">
+      <h3 class="dn-card-title">Themes</h3>
+      <p class="dn-card-note">Comments per theme for the question picked above, as a share of all tagged comments. A comment can raise more than one theme. Select a theme to read its comments.</p>
+      <div class="dn-bars dash-skeleton" data-draw="cthemes" data-source="themeCounts"></div>
+    </article>
+  </section>
+
+  <section class="dn-page" id="fund" role="tabpanel" aria-labelledby="tab-fund" hidden>
+    <p class="dn-section-note">Only members see these questions, so every share here is of members who answered.</p>
+    <div class="dn-grid">
+      <article class="dn-card dn-card-wide" id="card-agree">
+        <h4 class="dn-card-title">How much members agree</h4>
+        <ul class="dn-legend">
+          <li><span class="dn-key dn-key-main"></span>Strongly agree</li>
+          <li><span class="dn-key dn-key-main-light"></span>Agree</li>
+          <li><span class="dn-key dn-key-muted"></span>Not sure</li>
+          <li><span class="dn-key dn-key-2"></span>Disagree</li>
+          <li><span class="dn-key dn-key-1"></span>Strongly disagree</li>
+        </ul>
+        <div class="dn-bars dash-skeleton" data-draw="agree" data-source="agree"></div>
+      </article>
+      <article class="dn-card" id="card-familiar">
+        <h4 class="dn-card-title">Familiarity with the building fund</h4>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Fund familiarity" data-source="answers"></div>
+      </article>
+      <article class="dn-card" id="card-aware">
+        <h4 class="dn-card-title">Knew the per-family ask before the survey</h4>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Knew $10,000 ask" data-source="answers"></div>
+      </article>
+      <article class="dn-card" id="card-contributed">
+        <h4 class="dn-card-title">Household has contributed so far</h4>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Household contributed" data-source="answers"></div>
+      </article>
+      <article class="dn-card" id="card-likely">
+        <h4 class="dn-card-title">Likely to give once plans are final</h4>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Likely to give" data-source="answers"></div>
+      </article>
+      <article class="dn-card dn-card-wide" id="card-drivers">
+        <h4 class="dn-card-title">What would make members more likely to give</h4>
+        <p class="dn-card-note">More than one answer allowed. Write-ins are counted as Other.</p>
+        <div class="dn-bars dash-skeleton" data-draw="dist" data-q="Would help giving" data-source="answers"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="dn-page" id="explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
+    <p class="dn-section-note">Ask your own questions of the responses. Pick a question, then compare groups side by side, or look at members or non-members on their own. Every number was counted from the responses the same way as the rest of the dashboard; groups with fewer than 5 people answering aren't shown.</p>
+    <div class="dn-x-try">
+      <span class="dn-x-try-label">Try one:</span>
+      <button type="button" class="dn-x-chip" data-target="card-explore" data-params='{"xq":"Problem: Crowding in the Social Hall during kiddush","xby":"kids:u3","xf":null}'>Kiddush crowding: families with kids under 3 vs. everyone else</button>
+      <button type="button" class="dn-x-chip" data-target="card-explore" data-params='{"xq":"Why not a member","xby":null,"xf":null}'>Why non-members haven't joined</button>
+      <button type="button" class="dn-x-chip" data-target="card-explore" data-params='{"xq":"Likely to give","xby":"all:years","xf":"mem:member"}'>Members' likelihood to give, by years in the community</button>
+      <button type="button" class="dn-x-chip" data-target="card-explore" data-params='{"xq":"Top three areas","xby":"all:gender","xf":null}'>Top priorities: men and women</button>
+    </div>
+
+    <article class="dn-card" id="card-explore">
+      <h3 class="dn-card-title">Compare groups</h3>
+      <div class="dn-filters dn-x-controls">
+        <label class="dn-filter dn-x-wide" for="xq-select">Question
+          <select id="xq-select"></select>
+        </label>
+        <label class="dn-filter" for="xby-select">Compare
+          <select id="xby-select"></select>
+        </label>
+        <label class="dn-filter" for="xf-select">Only include
+          <select id="xf-select"></select>
+        </label>
+        <button type="button" class="dn-clear" id="x-reset">Start over</button>
+      </div>
+      <div class="dn-x-result dash-skeleton" data-draw="explore" data-source="exploreTables"></div>
+    </article>
+  </section>
+</div>
+  <footer class="dn-foot">Congregation Darchei Noam of Fair Lawn · Building Expansion Survey results, updated twice a day until the survey closes.</footer>
+</div>
+<script>
+  window.dash = (() => {
+    const calcs = {};
+    const order = [];
+    const draws = {};
+    const listeners = [];
+    const store = {};
+    let status = 'loading';
+    let started = false;
+    const readParams = () => {
+      const out = {};
+      new URLSearchParams(location.search).forEach((v, k) => { out[k] = v; });
+      return out;
+    };
+    let params = readParams();
+    const writeParams = () => {
+      const q = new URLSearchParams();
+      Object.keys(params).forEach((k) => { if (params[k] != null && params[k] !== '') q.set(k, params[k]); });
+      const s = q.toString();
+      history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
+    };
+    const data = (id) => {
+      if (status === 'error') return { status: 'error', data: null };
+      if (status !== 'ok' || !(id in store)) return { status: 'loading', data: null };
+      return { status: 'ok', data: store[id] };
+    };
+    const runDraw = (name) => {
+      const fn = draws[name];
+      if (!fn) return;
+      document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => {
+        try { fn(el); } catch (e) { console.error('draw ' + name, e); }
+      });
+    };
+    const drawAll = () => { if (started) Object.keys(draws).forEach(runDraw); };
+    const notify = () => listeners.forEach((cb) => { try { cb(); } catch (e) { console.error(e); } });
+    const compute = () => {
+      const pending = order.slice();
+      let guard = 0;
+      while (pending.length && guard < 1000) {
+        guard += 1;
+        const id = pending.shift();
+        const c = calcs[id];
+        if (!c.inputs.every((i) => i in store)) { pending.push(id); continue; }
+        store[id] = c.fn(...c.inputs.map((i) => store[i]));
+      }
+    };
+    return {
+      colors: ['#2b6cb0'],
+      calc: (id, spec) => { calcs[id] = spec; order.push(id); },
+      draw: (name, fn) => {
+        if (fn) { draws[name] = fn; if (started) runDraw(name); return; }
+        runDraw(name);
+      },
+      data,
+      params: () => ({ ...params }),
+      setParams: (next) => {
+        Object.keys(next).forEach((k) => { if (next[k] == null) delete params[k]; else params[k] = String(next[k]); });
+        writeParams();
+        drawAll();
+        notify();
+      },
+      setLink: (tab) => { history.replaceState(null, '', location.pathname + location.search + '#' + tab); },
+      onData: (cb) => { listeners.push(cb); if (status === 'ok') cb(); },
+      __start: async (sources) => {
+        started = true;
+        drawAll();
+        try {
+          const meta = await fetch('data/meta.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error('meta ' + r.status); return r.json(); });
+          const v = encodeURIComponent(meta.updatedAt || Date.now());
+          const loaded = await Promise.all(Object.keys(sources).map((id) => fetch(sources[id] + '?v=' + v).then((r) => { if (!r.ok) throw new Error(id + ' ' + r.status); return r.json(); }).then((rows) => [id, rows])));
+          loaded.forEach(([id, rows]) => { store[id] = rows; });
+          compute();
+          status = 'ok';
+          const line = document.getElementById('dn-updated');
+          if (line && meta.updatedAt) {
+            const when = new Date(meta.updatedAt).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+            line.textContent = 'Updated ' + when + ' ET. New responses are added around 8 AM and 8 PM until the survey closes.';
+          }
+        } catch (e) {
+          console.error(e);
+          status = 'error';
+          const line = document.getElementById('dn-updated');
+          if (line) line.textContent = "The latest responses didn't load. Try refreshing the page.";
+        }
+        drawAll();
+        notify();
+      },
+    };
+  })();
+</script>
+<script>
+  // Every figure below was worked out ahead of time from the cleaned responses, using the
+  // calculations this page used to run (tools/build_summary.js). The page downloads only
+  // those totals and comparisons, never individual responses.
+  dash.calc('daily', {
+    inputs: ['summary'],
+    title: 'Responses by day',
+    description: 'Counts responses per submission date, with a running total; days with none count as zero. Worked out ahead of time from the cleaned responses; this page loads only the totals, never individual responses.',
+    fn: (summary) => summary.daily,
+  });
+
+  dash.calc('who', {
+    inputs: ['summary'],
+    title: 'Who has responded',
+    description: 'Responses per group for eight background questions, as a count and a share of all responses; groups under 10 responses are flagged, except Prefer not to say. Worked out ahead of time from the cleaned responses; this page loads only the totals, never individual responses.',
+    fn: (summary) => summary.who,
+  });
+
+  dash.calc('totals', {
+    inputs: ['summary'],
+    title: 'Response totals',
+    description: 'All responses, members and everyone else, the member share, respondents with children at home, an estimate of children at home, a rough count of bar and bat mitzvahs in the next ten years (the children estimate times the share expecting one), and the outreach line used for Few responses tags. The estimate counts one child per age group each respondent picked, then counts a likely couple\'s children once: a man and a woman who picked exactly the same age groups and also match on at least two of walking time, years in the community and age range. Worked out ahead of time from the cleaned responses; this page loads only the totals, never individual responses.',
+    fn: (summary) => summary.totals,
+  });
+
+  dash.calc('answers', {
+    inputs: ['summary'],
+    title: 'Answers by question',
+    description: 'For each multiple-choice question, how many picked each answer and their share of everyone who answered it; pick-several questions are sorted by count. Worked out ahead of time from the cleaned responses; this page loads only the totals, never individual responses.',
+    fn: (summary) => summary.answers,
+  });
+
+  dash.calc('problems', {
+    inputs: ['summary'],
+    title: 'Problems in the current building',
+    description: 'For each item in the problems grid, the share of people it applies to who rated it a major or a minor problem, sorted by major; "Doesn\'t apply to me" answers are left out of the base and counted separately. Worked out ahead of time from the cleaned responses; this page loads only the totals, never individual responses.',
+    fn: (summary) => summary.problems,
+  });
+
+  dash.calc('importance', {
+    inputs: ['summary'],
+    title: 'Importance of each space',
+    description: 'For each space in the importance grid, the share rating it Essential or Very important, sorted by the two together. Worked out ahead of time from the cleaned responses; this page loads only the totals, never individual responses.',
+    fn: (summary) => summary.importance,
+  });
+
+  dash.calc('agree', {
+    inputs: ['summary'],
+    title: 'Agreement statements',
+    description: 'For each building fund statement, the share of members giving each answer. Worked out ahead of time from the cleaned responses; this page loads only the totals, never individual responses.',
+    fn: (summary) => summary.agree,
+  });
+
+  dash.calc('comments', {
+    inputs: ['summary'],
+    title: 'Written comments',
+    description: 'Every written comment from the four open questions, with the themes Claude tagged it with; newer comments show as not yet themed, and blank answers like "n/a" are left out. Listed by question, then alphabetically. Worked out ahead of time from the cleaned responses; this page loads only the totals, never individual responses.',
+    fn: (summary) => summary.comments,
+  });
+
+  dash.calc('commentStats', {
+    inputs: ['summary'],
+    title: 'Comment totals',
+    description: 'How many written comments there are, and how many are themed. Worked out ahead of time from the cleaned responses; this page loads only the totals, never individual responses.',
+    fn: (summary) => summary.commentStats,
+  });
+
+  dash.calc('themeCounts', {
+    inputs: ['summary'],
+    title: 'Comments per theme',
+    description: 'For each theme, how many comments carry it, overall and for each question, as a count and a share of themed comments, with one example quote. Worked out ahead of time from the cleaned responses; this page loads only the totals, never individual responses.',
+    fn: (summary) => summary.themeCounts,
+  });
+
+  dash.calc('story', {
+    inputs: ['summary'],
+    title: 'Story figures',
+    description: 'The figures quoted in the stories, each from the question named in the text. Problem ratings leave out "Doesn\'t apply to me"; ranks count only items or options with a strictly higher share; reasons for davening elsewhere are shares of people who gave a real reason; guest counts are of people expecting a bar or bat mitzvah who gave a number; comment counts and theme ranks use all four open questions. Worked out ahead of time from the cleaned responses; this page loads only the totals, never individual responses.',
+    fn: (summary) => summary.story,
+  });
+
+  dash.calc('exploreTables', {
+    inputs: ['summary'],
+    title: 'Group comparisons for Explore',
+    description: 'For every question, how many gave each answer: everyone, and each group, for all respondents, members only, and non-members and former members only. Columns with fewer than 5 people answering are left out; "everyone else" is everyone minus the group.' + ' Worked out ahead of time from the cleaned responses; this page loads only the totals, never individual responses.',
+    fn: (summary) => summary.explore,
+  });
+</script>
+<script>
+  window.dnKit = (() => {
+    const fmtInt = d3.format(',');
+    const fmtPct = d3.format('.0%');
+    const format = (kind, v) => (kind === 'pct' ? fmtPct(v) : kind === 'int' ? fmtInt(v) : String(v));
+    const failed = () => {
+      const line = document.createElement('span');
+      line.className = 'dn-failed';
+      const dot = document.createElement('i');
+      dot.className = 'dn-failed-dot';
+      line.append(dot, document.createTextNode('Failed to load'));
+      return line;
+    };
+    const ready = (el, id) => {
+      const d = dash.data(id);
+      if (d.status === 'ok') { el.classList.remove('dash-skeleton'); return d.data || []; }
+      if (d.status === 'error') { el.classList.remove('dash-skeleton'); el.replaceChildren(failed()); return null; }
+      el.classList.add('dash-skeleton');
+      el.replaceChildren();
+      return null;
+    };
+    const tip = (host, event, lines) => {
+      let t = host.querySelector(':scope > .dn-tip');
+      if (!t) { t = document.createElement('div'); t.className = 'dn-tip'; host.append(t); }
+      t.replaceChildren(...lines.map((s, i) => { const d = document.createElement('div'); d.textContent = s; if (i === 0) d.className = 'dn-tip-head'; return d; }));
+      t.hidden = false;
+      const box = host.getBoundingClientRect();
+      const x = Math.max(4, Math.min(event.clientX - box.left + 12, box.width - t.offsetWidth - 4));
+      const y = Math.max(4, Math.min(event.clientY - box.top + 12, box.height - t.offsetHeight - 4));
+      t.style.left = x + 'px';
+      t.style.top = y + 'px';
+    };
+    const untip = (host) => { const t = host.querySelector(':scope > .dn-tip'); if (t) t.hidden = true; };
+    const color = () => (dash.colors && dash.colors[0]) || 'currentColor';
+    const barRow = (host, label, valueText, segments, tipLines, chip) => {
+      const row = document.createElement('div');
+      row.className = 'dn-bar-row';
+      const lab = document.createElement('span');
+      lab.className = 'dn-bar-label';
+      lab.append(document.createTextNode(label));
+      if (chip) { const c = document.createElement('span'); c.className = 'dn-chip'; c.textContent = chip; lab.append(c); }
+      const val = document.createElement('span');
+      val.className = 'dn-bar-value';
+      val.textContent = valueText;
+      const track = document.createElement('div');
+      track.className = 'dn-track';
+      for (const s of segments) {
+        const seg = document.createElement('div');
+        seg.className = 'dn-seg';
+        seg.style.width = Math.max(0, Math.min(1, s.share)) * 100 + '%';
+        seg.style.background = s.color;
+        if (s.opacity != null) seg.style.opacity = String(s.opacity);
+        track.append(seg);
+      }
+      row.append(lab, val, track);
+      row.addEventListener('mousemove', (e) => tip(host, e, tipLines));
+      row.addEventListener('mouseleave', () => untip(host));
+      return row;
+    };
+    const base = (text) => { const b = document.createElement('div'); b.className = 'dn-base'; b.textContent = text; return b; };
+    return { format, fmtInt, fmtPct, ready, tip, untip, barRow, base, color };
+  })();
+
+  document.querySelectorAll('.dn').forEach((root) => root.style.setProperty('--dn-c0', (dash.colors && dash.colors[0]) || ''));
+
+  dash.draw('num', (el) => {
+    const d = dash.data(el.dataset.source);
+    if (d.status !== 'ok') {
+      el.textContent = '—';
+      if (d.status === 'error') el.classList.remove('dash-skeleton');
+      return;
+    }
+    const row = (d.data || [])[Number(el.dataset.row || 0)];
+    const v = row ? row[el.dataset.field] : null;
+    el.textContent = v == null ? '—' : dnKit.format(el.dataset.fmt, v);
+    el.classList.remove('dash-skeleton');
+  });
+
+  dash.draw('who', (el) => {
+    const rows = dnKit.ready(el, 'who');
+    if (!rows) return;
+    const mine = rows.filter((r) => r.dimension === el.dataset.dim);
+    const c = dnKit.color();
+    el.replaceChildren(...mine.map((r) => dnKit.barRow(
+      el,
+      r.group,
+      dnKit.fmtPct(r.share) + ' · ' + dnKit.fmtInt(r.n),
+      [{ share: r.share, color: c }],
+      [r.group, dnKit.fmtInt(r.n) + ' responses', dnKit.fmtPct(r.share) + ' of all responses'],
+      r.thin ? 'Few responses' : null,
+    )));
+  });
+
+  dash.draw('dist', (el) => {
+    const rows = dnKit.ready(el, 'answers');
+    if (!rows) return;
+    const mine = rows.filter((r) => r.question === el.dataset.q);
+    const c = dnKit.color();
+    const n = mine.length ? mine[0].base : 0;
+    if (n === 0) { el.replaceChildren(dnKit.base('No answers yet.')); return; }
+    el.replaceChildren(
+      ...mine.map((r) => dnKit.barRow(
+        el,
+        r.option,
+        dnKit.fmtPct(r.share) + ' · ' + dnKit.fmtInt(r.n),
+        [{ share: r.share, color: c }],
+        [r.option, dnKit.fmtInt(r.n) + ' of ' + dnKit.fmtInt(r.base) + ' who answered', dnKit.fmtPct(r.share)],
+      )),
+      dnKit.base('Answered by ' + dnKit.fmtInt(n)),
+    );
+  });
+
+  dash.draw('problems', (el) => {
+    const rows = dnKit.ready(el, 'problems');
+    if (!rows) return;
+    const crit = getComputedStyle(el).getPropertyValue('--cds-chart-status-critical').trim() || 'currentColor';
+    el.replaceChildren(...rows.map((r) => dnKit.barRow(
+      el,
+      r.item,
+      dnKit.fmtPct(r.majorShare) + ' major · ' + dnKit.fmtPct(r.majorShare + r.minorShare) + ' overall',
+      [{ share: r.majorShare, color: crit }, { share: r.minorShare, color: crit, opacity: 0.45 }],
+      [r.item, 'Major problem: ' + dnKit.fmtPct(r.majorShare) + ' (' + dnKit.fmtInt(r.major) + ')', 'Minor problem: ' + dnKit.fmtPct(r.minorShare) + ' (' + dnKit.fmtInt(r.minor) + ')', 'Major or minor: ' + dnKit.fmtPct(r.majorShare + r.minorShare), 'Applies to ' + dnKit.fmtInt(r.base) + (r.notApply ? '; ' + dnKit.fmtInt(r.notApply) + " said it doesn't apply" : '')],
+    )));
+  });
+
+  dash.draw('importance', (el) => {
+    const rows = dnKit.ready(el, 'importance');
+    if (!rows) return;
+    const c = dnKit.color();
+    el.replaceChildren(...rows.map((r) => dnKit.barRow(
+      el,
+      r.item,
+      dnKit.fmtPct(r.highShare),
+      [{ share: r.essentialShare, color: c }, { share: r.veryShare, color: c, opacity: 0.45 }],
+      [r.item, 'Essential: ' + dnKit.fmtPct(r.essentialShare), 'Very important: ' + dnKit.fmtPct(r.veryShare), 'Rated by ' + dnKit.fmtInt(r.base)],
+    )));
+  });
+
+  dash.draw('agree', (el) => {
+    const rows = dnKit.ready(el, 'agree');
+    if (!rows) return;
+    const c = dnKit.color();
+    const css = getComputedStyle(el);
+    const crit = css.getPropertyValue('--cds-chart-status-critical').trim() || 'currentColor';
+    const muted = css.getPropertyValue('--cds-chart-muted').trim() || 'currentColor';
+    el.replaceChildren(...rows.map((r) => dnKit.barRow(
+      el,
+      r.item,
+      dnKit.fmtPct(r.agreeShare) + ' agree',
+      [
+        { share: r.stronglyAgree, color: c },
+        { share: r.agree, color: c, opacity: 0.45 },
+        { share: r.notSure, color: muted },
+        { share: r.disagree, color: crit, opacity: 0.45 },
+        { share: r.stronglyDisagree, color: crit },
+      ],
+      [r.item, 'Strongly agree: ' + dnKit.fmtPct(r.stronglyAgree), 'Agree: ' + dnKit.fmtPct(r.agree), 'Not sure: ' + dnKit.fmtPct(r.notSure), 'Disagree: ' + dnKit.fmtPct(r.disagree), 'Strongly disagree: ' + dnKit.fmtPct(r.stronglyDisagree), 'Answered by ' + dnKit.fmtInt(r.base)],
+    )));
+  });
+
+  dash.draw('daily', (el) => {
+    const rows = dnKit.ready(el, 'daily');
+    if (!rows) return;
+    if (rows.length === 0) { el.replaceChildren(dnKit.base('No responses yet.')); return; }
+    const W = Math.max(280, el.clientWidth || 600);
+    const H = 220;
+    const svg = d3.create('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Responses by day');
+    el.replaceChildren(svg.node());
+    const yMax = d3.max(rows, (r) => r.n) || 1;
+    const y = d3.scaleLinear([0, yMax], [H - 28, 18]).nice();
+    const ticks = y.ticks(4);
+    const probe = svg.append('text').attr('font-size', 11).attr('opacity', 0).text(dnKit.fmtInt(d3.max(ticks)));
+    const tickW = probe.node().getComputedTextLength() || 20;
+    probe.remove();
+    const left = Math.ceil(tickW) + 10;
+    const x = d3.scaleBand(rows.map((r) => r.day), [left, W - 8]).padding(0.25);
+    const fmtDay = d3.utcFormat('%b %-d');
+    const grid = svg.append('g');
+    for (const t of ticks) {
+      grid.append('line').attr('x1', left).attr('x2', W - 8).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', 'var(--cds-chart-grid)').attr('stroke-width', 1);
+      grid.append('text').attr('x', left - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text(dnKit.fmtInt(t));
+    }
+    const c = dnKit.color();
+    const bw = Math.min(32, x.bandwidth());
+    const g = svg.append('g');
+    rows.forEach((r) => {
+      const cx = x(r.day) + x.bandwidth() / 2;
+      g.append('rect').attr('x', cx - bw / 2).attr('width', bw).attr('y', y(r.n)).attr('height', Math.max(0, y(0) - y(r.n))).attr('rx', 3).attr('fill', c)
+        .on('mousemove', (event) => dnKit.tip(el, event, [fmtDay(new Date(r.day + 'T00:00:00Z')), dnKit.fmtInt(r.n) + ' responses', dnKit.fmtInt(r.cumulative) + ' total so far']))
+        .on('mouseleave', () => dnKit.untip(el));
+      if (r.n > 0) g.append('text').attr('x', cx).attr('y', y(r.n) - 5).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--color-fg)').text(dnKit.fmtInt(r.n));
+    });
+    const every = Math.max(1, Math.ceil(rows.length / Math.max(1, Math.floor((W - left) / 56))));
+    rows.forEach((r, i) => {
+      if (i % every !== 0 && i !== rows.length - 1) return;
+      svg.append('text').attr('x', x(r.day) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text(fmtDay(new Date(r.day + 'T00:00:00Z')));
+    });
+    svg.append('line').attr('x1', left).attr('x2', W - 8).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'var(--cds-chart-axis)').attr('stroke-width', 1);
+  });
+
+  dash.draw('cthemes', (el) => {
+    const rows = dnKit.ready(el, 'themeCounts');
+    if (!rows) return;
+    const question = dash.params().cq || '';
+    const picked = dash.params().ct || '';
+    const cd = dash.data('comments');
+    const comments = cd.status === 'ok' ? (cd.data || []).filter((cm) => !question || cm.question === question) : [];
+    const labelOf = new Map(rows.filter((r) => r.question === 'All questions').map((r) => [r.theme, r.label]));
+    const items = rows
+      .filter((r) => r.question === (question || 'All questions') && r.n > 0)
+      .map((r) => ({ key: r.theme, label: r.label, n: r.n, share: r.share, base: r.base, description: r.description, quote: r.quote }));
+    const untagged = comments.filter((cm) => !cm.coded);
+    if (untagged.length) items.push({ key: '__new', label: 'Not yet themed', n: untagged.length, share: null, base: null, description: 'Newer comments that the next refresh will tag.', quote: '' });
+    if (items.length === 0) { el.replaceChildren(dnKit.base('No comments for this question yet.')); return; }
+    const c = dnKit.color();
+    const out = [];
+    for (const it of items) {
+      const open = it.key === picked;
+      const tipLines = it.share == null
+        ? [it.label, dnKit.fmtInt(it.n) + ' comments']
+        : [it.label, dnKit.fmtInt(it.n) + ' comments', dnKit.fmtPct(it.share) + ' of ' + dnKit.fmtInt(it.base) + ' tagged comments'];
+      const row = dnKit.barRow(
+        el,
+        it.label,
+        dnKit.fmtInt(it.n) + (it.share == null ? '' : ' · ' + dnKit.fmtPct(it.share)),
+        [{ share: it.share ?? 0, color: c }],
+        tipLines,
+      );
+      row.classList.add('dn-theme-row');
+      if (open) row.classList.add('is-picked');
+      row.tabIndex = 0;
+      row.setAttribute('role', 'button');
+      row.setAttribute('aria-expanded', String(open));
+      const desc = document.createElement('span');
+      desc.className = 'dn-theme-desc';
+      desc.textContent = it.description;
+      row.append(desc);
+      if (it.quote && !open) {
+        const q = document.createElement('q');
+        q.className = 'dn-theme-quote';
+        q.textContent = it.quote;
+        row.append(q);
+      }
+      const hint = document.createElement('span');
+      hint.className = 'dn-theme-hint';
+      hint.textContent = open ? 'Hide comments' : 'Read the ' + dnKit.fmtInt(it.n) + ' comments';
+      row.append(hint);
+      const toggle = () => dash.setParams({ ct: open ? null : it.key });
+      row.addEventListener('click', toggle);
+      row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      out.push(row);
+      if (!open) continue;
+      const box = document.createElement('div');
+      box.className = 'dn-theme-comments';
+      const list = comments.filter((cm) => (it.key === '__new' ? !cm.coded : cm.themeKeys.split(' ').includes(it.key)));
+      if (list.length === 0) {
+        box.append(dnKit.base('Loading comments…'));
+      } else {
+        const ul = document.createElement('ul');
+        for (const cm of list) {
+          const li = document.createElement('li');
+          li.dataset.key = String(cm.id);
+          const text = document.createElement('p');
+          text.className = 'dn-cmt-text';
+          text.textContent = cm.comment;
+          const meta = document.createElement('span');
+          meta.className = 'dn-cmt-meta';
+          const also = cm.themeKeys.split(' ').filter((k) => k && k !== it.key).map((k) => labelOf.get(k) || k);
+          meta.textContent = cm.question + (also.length ? ' · Also: ' + also.join('; ') : '');
+          li.append(text, meta);
+          ul.append(li);
+        }
+        box.append(ul);
+      }
+      out.push(box);
+    }
+    el.replaceChildren(...out);
+  });
+
+  dash.draw('story-order', (nav) => {
+    const d = dash.data('importance');
+    if (d.status !== 'ok') return;
+    const rows = d.data || [];
+    const high = (item) => (rows.find((r) => r.item === item) || {}).highShare ?? 0;
+    const anchor = {
+      sanctuary: high('Main sanctuary and davening spaces'),
+      'social-hall': high('Social hall, kiddush and simcha space'),
+      youth: high("Dedicated youth and children's spaces"),
+      access: high('Ease of movement'),
+    };
+    const tabs = [...nav.querySelectorAll('.dn-story-tab')];
+    const tab = (id) => tabs.find((t) => t.dataset.story === id);
+    const areas = Object.keys(anchor).sort((a, b) => anchor[b] - anchor[a]);
+    nav.append(...['overall', ...areas, 'fund'].map(tab).filter(Boolean));
+  });
+
+
+  window.dnExplore = (() => {
+    const MEMBER = 'I am a member of Darchei Noam (individually or as part of a family membership)';
+    const REGULAR = 'I am not a member, but I regularly daven or take part at Darchei Noam';
+    const OCCASIONAL = 'I am not a member and attend occasionally';
+    const FORMER = 'I am a former member';
+    const AGES = ['Under 3', 'Age 3 through pre-K', 'Kindergarten through 3rd grade', '4th through 8th grade', 'High school', 'Over 18'];
+    const LIKELY = ['Very likely', 'Somewhat likely', 'Not very likely', 'Not at all likely'];
+    const NOT_APPLY = "Doesn't apply to me";
+    const MIN_SHOWN = 5;
+    const FEW = 10;
+    const DEFAULT_Q = 'Top three areas';
+
+    const ORDER = {
+      'Membership': [MEMBER, REGULAR, OCCASIONAL, FORMER],
+      'Would join with more space': LIKELY,
+      'Years in community': ['Less than 1 year', '1–3 years', '4–7 years', '8–15 years', 'More than 15 years'],
+      'Gender': ['Male', 'Female', 'Prefer not to say'],
+      'Age': ['Under 30', '30–39', '40–49', '50–59', '60–69', '70 or older', 'Prefer not to say'],
+      'Children at home': ['No children living at home', ...AGES, 'Prefer not to say'],
+      'Shabbat mornings a month': ['Every Shabbat', '3', '2', '1', 'Fewer than one a month'],
+      'Usual minyan': ['7:15 in Main Sanctuary', '8:15 in Annex', '9:00 in Main Sanctuary', 'I usually come for Groups/Tot Shabbat only', 'I usually come for socialization purposes only', 'I usually daven at another shul on Shabbat morning', 'I rarely go to a shul on Shabbat'],
+      'Walk': ['Under 10 minutes', '10–20 minutes', '20–30 minutes', 'More than 30 minutes'],
+      'Crowding changed plans': ['Often', 'Sometimes', 'Rarely', 'Never'],
+      'Hosted a simcha': ['Yes', 'No'],
+      'Bar/bat mitzvah in 10 years': ['Yes', 'Maybe', 'No'],
+      'Would rent larger space': LIKELY,
+      'Guests needed': ['Fewer than 100', '100–149', '150–199', '200–249', '250 or more', 'Not sure'],
+      'Sanctuary seating': ['25% more (up to 250)', '50% more (up to 300)', '100% more (up to 400)', 'Not sure'],
+      'Fund familiarity': ['Very familiar', 'Somewhat familiar', "I've heard of it but don't know the details", 'Not familiar'],
+      'Knew $10,000 ask': ['Yes', 'No'],
+      'Household contributed': ['Yes', 'Not yet, but we plan to', 'No', 'Prefer not to say'],
+      'Likely to give': ['Very likely', 'Somewhat likely', 'Not sure yet', 'Unlikely', 'Prefer not to say'],
+    };
+    const KIND_ORDER = {
+      problem: ['Major problem', 'Minor problem', 'Not a problem'],
+      importance: ['Essential', 'Very important', 'Somewhat important', 'Low priority', 'Not a priority', 'Not sure'],
+      agree: ['Strongly agree', 'Agree', 'Not sure', 'Disagree', 'Strongly disagree'],
+    };
+    const DERIVED = {
+      problem: { label: 'Major or minor problem', parts: ['Major problem', 'Minor problem'] },
+      importance: { label: 'Essential or very important', parts: ['Essential', 'Very important'] },
+      agree: { label: 'Agree or strongly agree', parts: ['Strongly agree', 'Agree'] },
+    };
+    const SHORT = {
+      [MEMBER]: 'Member',
+      [REGULAR]: 'Non-member, comes regularly',
+      [OCCASIONAL]: 'Non-member, comes occasionally',
+      [FORMER]: 'Former member',
+      'I usually come for Groups/Tot Shabbat only': 'Groups or Tot Shabbat only',
+      'I usually come for socialization purposes only': 'Socializing only',
+      'I usually daven at another shul on Shabbat morning': 'Another shul',
+      'I rarely go to a shul on Shabbat': 'Rarely at shul on Shabbat',
+    };
+    const LAST = ['Other', 'None of these', 'Prefer not to say'];
+
+    const MEM = 'Asked of members only.';
+    const NON = 'Asked of non-members only.';
+    const SEVERAL = 'People could pick more than one answer, so shares can add up to more than 100%.';
+    const PROBLEMS = ['Crowding in the Main Sanctuary during the 9:00 minyan', 'Crowding in the Annex during the 8:15 minyan', 'Crowding in the Social Hall during kiddush', 'Noise and foot traffic in the hallway outside the Main Sanctuary during the 9:00 minyan', 'Noise in the Social Hall during kiddush', 'Not enough space for youth groups', 'Not enough coat room space, especially in winter', 'Strollers crowding the outside of the building', "Seating and sightlines in the women's section", 'Not enough restrooms', 'Getting into and around the building', 'Not enough space to host simchas and events'];
+    const SPACES = ['Main sanctuary and davening spaces', "Women's section layout and sightlines", 'Social hall, kiddush and simcha space', 'Kitchen and food service', 'Multipurpose rooms', "Dedicated youth and children's spaces", 'Adult learning and small gathering spaces', 'Lobby and entrance', 'Restrooms', 'Storage, coat room and stroller parking', 'Outdoor space', 'Ease of movement', 'Administrative space'];
+    const STATEMENTS = ['I understand why the shul needs to expand.', 'I understand what the building fund will pay for.', 'I trust the shul leadership to make good decisions about the building.', 'I am confident the project will move forward on a reasonable timeline.'];
+
+    const SECTIONS = [
+      ['About the person', [
+        { key: 'Membership', label: 'Membership' },
+        { key: 'Gender', label: 'Gender' },
+        { key: 'Age', label: 'Age' },
+        { key: 'Children at home', label: 'Children at home', note: 'People could pick more than one age group.' },
+        { key: 'Years in community', label: 'Years in the community' },
+        { key: 'Walk', label: 'Walk to shul' },
+      ]],
+      ['Shabbat at Darchei Noam', [
+        { key: 'Shabbat mornings a month', label: 'Shabbat mornings a month at Darchei Noam' },
+        { key: 'Usual minyan', label: 'Usual Shabbat morning minyan' },
+        { key: 'Shabbat activities', label: 'Shabbat activities they take part in', note: SEVERAL },
+        { key: 'Crowding changed plans', label: 'How often crowding changed their plans', note: 'In the past year: skipped, left early or changed plans for davening, kiddush or a program.' },
+        { key: 'Davens elsewhere at', label: 'Where they daven when not at Darchei Noam', note: "Asked of anyone who isn't there every Shabbat." },
+        { key: 'Why elsewhere', label: 'Why they daven elsewhere', note: "Asked of anyone who isn't there every Shabbat. " + SEVERAL },
+      ]],
+      ['Problems in the current building', PROBLEMS.map((item) => ({ key: 'Problem: ' + item, label: item, kind: 'problem' }))],
+      ['Priorities for the new building', [
+        { key: 'Top three areas', label: 'Top three areas to prioritize', note: 'Each person picked three.' },
+        { key: 'Sanctuary seating', label: 'Sanctuary seating needed' },
+        { key: 'Outcomes', label: 'Outcomes that matter most', note: 'Up to three per person.' },
+      ]],
+      ['How important each space is', SPACES.map((item) => ({ key: 'Importance: ' + item, label: item, kind: 'importance' }))],
+      ['Simchas and events', [
+        { key: 'Hosted a simcha', label: 'Hosted a simcha in the past three years' },
+        { key: 'Hosted what', label: 'What they hosted', note: 'Of those who hosted a simcha. ' + SEVERAL },
+        { key: 'Hosted where', label: 'Where they hosted', note: 'Of those who hosted a simcha. ' + SEVERAL },
+        { key: 'Why not at Darchei Noam', label: 'What kept them from hosting at Darchei Noam', note: 'Of those who hosted somewhere else. ' + SEVERAL },
+        { key: 'Bar/bat mitzvah in 10 years', label: 'Expect a bar or bat mitzvah in the next ten years' },
+        { key: 'Guests needed', label: 'Guests the social hall would need to hold' },
+        { key: 'Would rent larger space', label: 'Would use or rent a larger event space' },
+      ]],
+      ['Non-members', [
+        { key: 'Why not a member', label: "Why they aren't members", note: NON + ' ' + SEVERAL },
+        { key: 'Would join with more space', label: 'Would join if there were more space', note: NON },
+      ]],
+      ['Building fund (members)', [
+        { key: 'Fund familiarity', label: 'Familiarity with the building fund', note: MEM },
+        { key: 'Knew $10,000 ask', label: 'Knew the per-family ask before the survey', note: MEM },
+        { key: 'Household contributed', label: 'Household has contributed so far', note: MEM },
+        { key: 'Likely to give', label: 'Likely to give once plans are final', note: MEM },
+        { key: 'Would help giving', label: 'What would make them more likely to give', note: MEM + ' ' + SEVERAL },
+        ...STATEMENTS.map((s) => ({ key: 'Agree: ' + s, label: '"' + s + '"', kind: 'agree', note: MEM })),
+      ]],
+      ['Staying informed', [
+        { key: 'Update channels', label: 'How they want updates', note: SEVERAL },
+        { key: 'Update types', label: 'Most useful kinds of updates', note: 'Up to three per person.' },
+      ]],
+    ];
+    const QUESTIONS = new Map();
+    SECTIONS.forEach(([section, list]) => list.forEach((q) => QUESTIONS.set(q.key, { section, kind: 'plain', ...q })));
+
+    const g = (id, label, any, title) => ({ id, label, any, title: title || label });
+    const DIMS = [
+      { id: 'mem', label: 'Membership', q: 'Membership', split: ['member', 'regular', 'occasional', 'former'], groups: [
+        g('member', 'Members', [MEMBER]),
+        g('non', 'Non-members and former members', [REGULAR, OCCASIONAL, FORMER]),
+        g('regular', 'Non-members who come regularly', [REGULAR]),
+        g('occasional', 'Non-members who come occasionally', [OCCASIONAL]),
+        g('former', 'Former members', [FORMER]),
+      ] },
+      { id: 'kids', label: 'Children at home', q: 'Children at home', split: ['none', 'u3', 'pk', 'k3', 'm8', 'hs', 'o18'],
+        note: 'Parents with children in more than one age group count in each of those columns.', groups: [
+        g('any', 'Any children at home', AGES, 'People with children at home'),
+        g('none', 'No children at home', ['No children living at home'], 'People with no children at home'),
+        g('u3', 'Children under 3', ['Under 3'], 'People with children under 3'),
+        g('pk', 'Children age 3 through pre-K', ['Age 3 through pre-K'], 'People with children age 3 through pre-K'),
+        g('k3', 'Children in K through 3rd grade', ['Kindergarten through 3rd grade'], 'People with children in K through 3rd grade'),
+        g('m8', 'Children in 4th through 8th grade', ['4th through 8th grade'], 'People with children in 4th through 8th grade'),
+        g('hs', 'Children in high school', ['High school'], 'People with children in high school'),
+        g('o18', 'Children over 18 at home', ['Over 18'], 'People with children over 18 at home'),
+      ] },
+      { id: 'gender', label: 'Gender', q: 'Gender', split: ['men', 'women'], groups: [
+        g('men', 'Men', ['Male']),
+        g('women', 'Women', ['Female']),
+      ] },
+      { id: 'age', label: 'Age', q: 'Age', split: ['u30', '30s', '40s', '50s', '60s', '70p'], groups: [
+        g('u40', 'Under 40', ['Under 30', '30–39'], 'People under 40'),
+        g('40p', '40 and older', ['40–49', '50–59', '60–69', '70 or older'], 'People 40 and older'),
+        g('u30', 'Under 30', ['Under 30'], 'People under 30'),
+        g('30s', '30–39', ['30–39'], 'People age 30–39'),
+        g('40s', '40–49', ['40–49'], 'People age 40–49'),
+        g('50s', '50–59', ['50–59'], 'People age 50–59'),
+        g('60s', '60–69', ['60–69'], 'People age 60–69'),
+        g('70p', '70 or older', ['70 or older'], 'People 70 or older'),
+      ] },
+      { id: 'years', label: 'Years in the community', q: 'Years in community', split: ['y0', 'y1', 'y4', 'y8', 'y15'], groups: [
+        g('u4', 'Under 4 years', ['Less than 1 year', '1–3 years'], 'In the community under 4 years'),
+        g('4p', '4 or more years', ['4–7 years', '8–15 years', 'More than 15 years'], 'In the community 4 or more years'),
+        g('y0', 'Less than 1 year', ['Less than 1 year'], 'In the community less than 1 year'),
+        g('y1', '1–3 years', ['1–3 years'], 'In the community 1–3 years'),
+        g('y4', '4–7 years', ['4–7 years'], 'In the community 4–7 years'),
+        g('y8', '8–15 years', ['8–15 years'], 'In the community 8–15 years'),
+        g('y15', 'More than 15 years', ['More than 15 years'], 'In the community more than 15 years'),
+      ] },
+      { id: 'minyan', label: 'Usual Shabbat morning minyan', q: 'Usual minyan', split: ['715', '815', '900', 'groups', 'social', 'away', 'rarely'], groups: [
+        g('715', '7:15 Main Sanctuary', ['7:15 in Main Sanctuary'], 'Usually at the 7:15 minyan'),
+        g('815', '8:15 Annex', ['8:15 in Annex'], 'Usually at the 8:15 Annex minyan'),
+        g('900', '9:00 Main Sanctuary', ['9:00 in Main Sanctuary'], 'Usually at the 9:00 minyan'),
+        g('groups', 'Groups or Tot Shabbat only', ['I usually come for Groups/Tot Shabbat only'], 'Usually come for Groups or Tot Shabbat only'),
+        g('social', 'Socializing only', ['I usually come for socialization purposes only'], 'Usually come to socialize only'),
+        g('away', 'Another shul', ['I usually daven at another shul on Shabbat morning'], 'Usually daven at another shul'),
+        g('rarely', 'Rarely at shul on Shabbat', ['I rarely go to a shul on Shabbat'], 'Rarely at shul on Shabbat'),
+      ] },
+      { id: 'freq', label: 'Shabbat mornings a month', q: 'Shabbat mornings a month', split: ['every', 'f3', 'f2', 'f1', 'less'], groups: [
+        g('3p', 'Three or more a month', ['Every Shabbat', '3'], 'At Darchei Noam three or more Shabbat mornings a month'),
+        g('2m', 'Two or fewer a month', ['2', '1', 'Fewer than one a month'], 'At Darchei Noam two or fewer Shabbat mornings a month'),
+        g('every', 'Every Shabbat', ['Every Shabbat'], 'At Darchei Noam every Shabbat'),
+        g('f3', '3 a month', ['3'], 'At Darchei Noam 3 Shabbat mornings a month'),
+        g('f2', '2 a month', ['2'], 'At Darchei Noam 2 Shabbat mornings a month'),
+        g('f1', '1 a month', ['1'], 'At Darchei Noam 1 Shabbat morning a month'),
+        g('less', 'Less than once a month', ['Fewer than one a month'], 'At Darchei Noam less than once a month'),
+      ] },
+      { id: 'walk', label: 'Walk to shul', q: 'Walk', split: ['w10', 'w20', 'w30', 'w30p'], groups: [
+        g('u20', 'Under 20 minutes', ['Under 10 minutes', '10–20 minutes'], 'Live under a 20-minute walk away'),
+        g('20p', '20 minutes or more', ['20–30 minutes', 'More than 30 minutes'], 'Live a 20-minute walk or more away'),
+        g('w10', 'Under 10 minutes', ['Under 10 minutes'], 'Live under a 10-minute walk away'),
+        g('w20', '10–20 minutes', ['10–20 minutes'], 'Live a 10–20 minute walk away'),
+        g('w30', '20–30 minutes', ['20–30 minutes'], 'Live a 20–30 minute walk away'),
+        g('w30p', 'More than 30 minutes', ['More than 30 minutes'], 'Live more than a 30-minute walk away'),
+      ] },
+      { id: 'bm', label: 'Bar or bat mitzvah in the next ten years', q: 'Bar/bat mitzvah in 10 years', split: ['yes', 'maybe', 'no'], groups: [
+        g('yes', 'Expecting one', ['Yes'], 'Expecting a bar or bat mitzvah in the next ten years'),
+        g('maybe', 'Maybe', ['Maybe'], 'Maybe expecting a bar or bat mitzvah'),
+        g('no', 'Not expecting one', ['No'], 'Not expecting a bar or bat mitzvah'),
+      ] },
+      { id: 'hosted', label: 'Hosted a simcha in the past three years', q: 'Hosted a simcha', split: ['yes', 'no'], groups: [
+        g('yes', 'Hosted a simcha', ['Yes'], 'Hosted a simcha in the past three years'),
+        g('no', "Hasn't hosted one", ['No'], "Haven't hosted a simcha in the past three years"),
+      ] },
+      { id: 'gave', label: 'Household has given to the building fund', q: 'Household contributed', split: ['yes', 'plan', 'no'], groups: [
+        g('yes', 'Has given', ['Yes'], 'Households that have given to the building fund'),
+        g('plan', 'Plans to give', ['Not yet, but we plan to'], 'Households that plan to give'),
+        g('no', "Hasn't given", ['No'], "Households that haven't given"),
+      ] },
+    ];
+    const DIM = new Map(DIMS.map((d) => [d.id, d]));
+    const GROUP = new Map();
+    DIMS.forEach((d) => d.groups.forEach((gr) => GROUP.set(d.id + ':' + gr.id, { ...gr, dim: d })));
+
+    const label = (value) => SHORT[value] || value;
+
+    const FILTERS = ['', 'mem:member', 'mem:non'];
+    // A column is [people answering, said "doesn't apply", count for each answer in t.opts order];
+    // null means fewer than MIN_SHOWN answered (left out of the data), 0 means nobody answered.
+    const unpack = (t, q, col, extra) => {
+      if (col == null) return { ...extra, base: -1, notApply: 0, counts: new Map() };
+      if (col === 0) return { ...extra, base: 0, notApply: 0, counts: new Map() };
+      const counts = new Map();
+      (t.opts[q.key] || []).forEach((o, i) => { if (col[2 + i]) counts.set(o, col[2 + i]); });
+      return { ...extra, base: col[0], notApply: col[1], counts };
+    };
+    const minus = (all, part, extra) => {
+      const counts = new Map();
+      all.counts.forEach((n, k) => { const v = n - (part.counts.get(k) || 0); if (v > 0) counts.set(k, v); });
+      return { ...extra, base: all.base - part.base, notApply: all.notApply - part.notApply, counts };
+    };
+
+    const options = (q, baseCol) => {
+      const fixed = KIND_ORDER[q.kind] || ORDER[q.key];
+      const seen = [...baseCol.counts.keys()];
+      const byCount = (a, b) => (LAST.includes(a) - LAST.includes(b)) || (baseCol.counts.get(b) || 0) - (baseCol.counts.get(a) || 0) || a.localeCompare(b);
+      if (!fixed) return seen.sort(byCount);
+      return [...fixed, ...seen.filter((v) => !fixed.includes(v)).sort(byCount)];
+    };
+
+    const build = (t, p) => {
+      const q = QUESTIONS.get(p.xq) || QUESTIONS.get(DEFAULT_Q);
+      const xf = FILTERS.includes(p.xf || '') ? (p.xf || '') : '';
+      const filter = GROUP.get(xf) || null;
+      const [allCol, groupCols] = ((t.tables || {})[xf] || {})[q.key] || [null, []];
+      const col = (gid, label) => { const i = t.groups.indexOf(gid); return unpack(t, q, i >= 0 ? groupCols[i] : null, { label }); };
+      const cols = [unpack(t, q, allCol, { label: filter ? filter.title : 'Everyone', isBase: true })];
+      let by = null;
+      let dimNote = '';
+      if (String(p.xby || '').startsWith('all:') && DIM.get(p.xby.slice(4))) {
+        const dim = DIM.get(p.xby.slice(4));
+        by = { kind: 'all', dim };
+        dimNote = dim.note || '';
+        dim.split.forEach((gid) => cols.push(col(dim.id + ':' + gid, GROUP.get(dim.id + ':' + gid).label)));
+      } else if (GROUP.get(p.xby || '')) {
+        const gr = GROUP.get(p.xby);
+        by = { kind: 'one', group: gr };
+        const g = col(p.xby, gr.label);
+        cols.push(g);
+        if (g.base >= 0 && cols[0].base >= 0) cols.push(minus(cols[0], g, { label: 'Everyone else' }));
+      }
+      const opts = options(q, cols[0]);
+      const derived = DERIVED[q.kind] || null;
+      return { q, filter, by, dimNote, cols, opts, derived };
+    };
+
+    const share = (col, values) => {
+      const n = values.reduce((s, v) => s + (col.counts.get(v) || 0), 0);
+      return { n, share: col.base ? n / col.base : 0 };
+    };
+
+    return { SECTIONS, DIMS, QUESTIONS, GROUP, DIM, DEFAULT_Q, MIN_SHOWN, FEW, NOT_APPLY, FILTERS, build, share, label };
+  })();
+
+  dash.draw('explore', (el) => {
+    const rows = dnKit.ready(el, 'exploreTables');
+    if (!rows) return;
+    const X = window.dnExplore;
+    const p = dash.params();
+    const r = X.build(rows, p);
+    const { q, cols, opts, derived } = r;
+    const parts = [];
+
+    const head = document.createElement('div');
+    head.className = 'dn-x-head';
+    const title = document.createElement('h4');
+    title.className = 'dn-x-title';
+    title.textContent = q.label;
+    const sub = document.createElement('p');
+    sub.className = 'dn-x-sub';
+    const who = r.filter ? r.filter.title : 'Everyone';
+    const how = !r.by ? '' : r.by.kind === 'all' ? ' · compared by ' + r.by.dim.label.toLowerCase() : ' · ' + r.by.group.label + ' compared with everyone else';
+    sub.textContent = who + how;
+    head.append(title, sub);
+    parts.push(head);
+
+    const base = cols[0];
+    const notes = [];
+    if (base.base < X.MIN_SHOWN) {
+      parts.push(dnKit.base(base.base === 0 ? 'Nobody in this group has answered this question yet.' : 'Fewer than ' + X.MIN_SHOWN + ' people in this group answered this question, too few to show.'));
+      el.replaceChildren(...parts);
+      return;
+    }
+    const shown = cols.filter((c, i) => i === 0 || c.base >= X.MIN_SHOWN);
+    const hidden = cols.filter((c, i) => i > 0 && c.base < X.MIN_SHOWN);
+    const lineFor = (c) => (q.kind === 'problem' ? 'it applies to' : 'who answered');
+
+    if (shown.length === 1) {
+      const c = dnKit.color();
+      const bars = document.createElement('div');
+      bars.className = 'dn-bars';
+      const rowsOut = [];
+      if (derived) {
+        const s = X.share(base, derived.parts);
+        const row = dnKit.barRow(bars, derived.label, dnKit.fmtPct(s.share) + ' · ' + dnKit.fmtInt(s.n), [{ share: s.share, color: c }], [derived.label, dnKit.fmtInt(s.n) + ' of ' + dnKit.fmtInt(base.base) + ' ' + lineFor(base), dnKit.fmtPct(s.share)]);
+        row.classList.add('dn-x-derived');
+        rowsOut.push(row);
+      }
+      opts.forEach((o) => {
+        const s = X.share(base, [o]);
+        rowsOut.push(dnKit.barRow(bars, X.label(o), dnKit.fmtPct(s.share) + ' · ' + dnKit.fmtInt(s.n), [{ share: s.share, color: c, opacity: derived ? 0.55 : null }], [X.label(o), dnKit.fmtInt(s.n) + ' of ' + dnKit.fmtInt(base.base) + ' ' + lineFor(base), dnKit.fmtPct(s.share)]));
+      });
+      bars.append(...rowsOut);
+      parts.push(bars);
+      let line = (q.kind === 'problem' ? 'Applies to ' : 'Answered by ') + dnKit.fmtInt(base.base);
+      if (q.kind === 'problem' && base.notApply) line += '; ' + dnKit.fmtInt(base.notApply) + " said it doesn't apply to them and aren't counted";
+      parts.push(dnKit.base(line));
+    } else {
+      const scroll = document.createElement('div');
+      scroll.className = 'dn-x-scroll';
+      scroll.tabIndex = 0;
+      scroll.setAttribute('role', 'region');
+      scroll.setAttribute('aria-label', 'Comparison table, scrolls sideways');
+      const table = document.createElement('table');
+      table.className = 'dn-x-table';
+      const thead = document.createElement('thead');
+      const hr = document.createElement('tr');
+      const corner = document.createElement('th');
+      corner.scope = 'col';
+      corner.textContent = 'Answer';
+      hr.append(corner);
+      shown.forEach((col) => {
+        const th = document.createElement('th');
+        th.scope = 'col';
+        if (col.isBase) th.className = 'is-base';
+        const name = document.createElement('span');
+        name.className = 'dn-x-col';
+        name.textContent = col.label;
+        const n = document.createElement('span');
+        n.className = 'dn-x-n';
+        n.textContent = dnKit.fmtInt(col.base) + (q.kind === 'problem' ? ' it applies to' : ' answered');
+        th.append(name, n);
+        if (!col.isBase && col.base < X.FEW) {
+          const chip = document.createElement('span');
+          chip.className = 'dn-chip';
+          chip.textContent = 'Few responses';
+          th.append(chip);
+        }
+        hr.append(th);
+      });
+      thead.append(hr);
+      const tbody = document.createElement('tbody');
+      const addRow = (name, values, cls) => {
+        const tr = document.createElement('tr');
+        if (cls) tr.className = cls;
+        const th = document.createElement('th');
+        th.scope = 'row';
+        th.textContent = name;
+        tr.append(th);
+        shown.forEach((col) => {
+          const s = X.share(col, values);
+          const td = document.createElement('td');
+          if (col.isBase) td.className = 'is-base';
+          const cell = document.createElement('div');
+          cell.className = 'dn-x-cell';
+          const val = document.createElement('span');
+          val.className = 'dn-x-val';
+          val.textContent = dnKit.fmtPct(s.share);
+          const bar = document.createElement('span');
+          bar.className = 'dn-x-bar';
+          const fill = document.createElement('i');
+          fill.style.width = Math.max(0, Math.min(1, s.share)) * 100 + '%';
+          bar.append(fill);
+          cell.append(val, bar);
+          td.append(cell);
+          const lines = [col.label, name, dnKit.fmtInt(s.n) + ' of ' + dnKit.fmtInt(col.base) + ' ' + lineFor(col) + ' · ' + dnKit.fmtPct(s.share)];
+          if (!col.isBase) {
+            const b = X.share(shown[0], values);
+            const diff = Math.round((s.share - b.share) * 100);
+            lines.push((diff === 0 ? 'Same as ' : Math.abs(diff) + ' points ' + (diff > 0 ? 'higher' : 'lower') + ' than ') + shown[0].label.toLowerCase());
+          }
+          td.addEventListener('mousemove', (e) => dnKit.tip(el, e, lines));
+          td.addEventListener('click', (e) => dnKit.tip(el, e, lines));
+          td.addEventListener('mouseleave', () => dnKit.untip(el));
+          tr.append(td);
+        });
+        tbody.append(tr);
+      };
+      if (derived) addRow(derived.label, derived.parts, 'is-derived');
+      opts.forEach((o) => addRow(X.label(o), [o]));
+      if (q.kind === 'problem') {
+        const tr = document.createElement('tr');
+        tr.className = 'is-aside';
+        const th = document.createElement('th');
+        th.scope = 'row';
+        th.textContent = "Said it doesn't apply (not counted)";
+        tr.append(th);
+        shown.forEach((col) => {
+          const td = document.createElement('td');
+          if (col.isBase) td.className = 'is-base';
+          td.textContent = dnKit.fmtInt(col.notApply) + (col.notApply === 1 ? ' person' : ' people');
+          tr.append(td);
+        });
+        tbody.append(tr);
+      }
+      table.append(thead, tbody);
+      scroll.append(table);
+      if (shown.length > 2) {
+        const swipe = document.createElement('p');
+        swipe.className = 'dn-x-swipe';
+        swipe.textContent = 'Swipe the table sideways to see every group.';
+        parts.push(swipe);
+      }
+      parts.push(scroll);
+      notes.push('Each column shows shares of the people in that group ' + (q.kind === 'problem' ? 'the item applies to.' : 'who answered.') + ' Hover over or tap a number to compare it with ' + shown[0].label.toLowerCase() + '.');
+    }
+    if (q.note) notes.push(q.note);
+    if (q.kind === 'problem' && shown.length > 1) notes.push('As on the rest of the dashboard, people who said an item doesn\'t apply to them are left out of its shares.');
+    if (r.dimNote) notes.push(r.dimNote);
+    if (hidden.length) notes.push('Not shown, with fewer than ' + X.MIN_SHOWN + ' people answering: ' + hidden.map((c) => c.label).join(', ') + '.');
+    if (shown.some((c) => !c.isBase && c.base < X.FEW)) notes.push('"Few responses" marks groups with fewer than ' + X.FEW + ' people answering; read their numbers loosely.');
+    if (notes.length) {
+      const ul = document.createElement('ul');
+      ul.className = 'dn-x-notes';
+      notes.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
+      parts.push(ul);
+    }
+    el.replaceChildren(...parts);
+  });
+</script>
+<script>
+  const dnPages = ['responding', 'readout', 'comments', 'fund', 'explore'];
+  const dnShow = (id) => {
+    document.querySelectorAll('.dn-page').forEach((s) => { s.hidden = s.id !== id; });
+    document.querySelectorAll('.dn-tab').forEach((b) => { b.setAttribute('aria-selected', String(b.dataset.tab === id)); });
+  };
+  document.querySelectorAll('.dn-tab').forEach((b) => {
+    b.addEventListener('click', () => { dnShow(b.dataset.tab); dash.setLink(b.dataset.tab); });
+  });
+  const dnStart = location.hash.slice(1);
+  if (dnPages.includes(dnStart)) dnShow(dnStart);
+
+  document.querySelectorAll('.dn-cq').forEach((sel) => {
+    sel.addEventListener('change', () => dash.setParams({ cq: sel.value || null }));
+  });
+  dash.onData(() => {
+    document.querySelectorAll('.dn-cq').forEach((sel) => { sel.value = dash.params().cq ?? ''; });
+  });
+
+  const dnStories = ['overall', 'social-hall', 'sanctuary', 'youth', 'access', 'fund'];
+  const dnStory = (id) => {
+    const pick = dnStories.includes(id) ? id : 'overall';
+    document.querySelectorAll('.dn-story-tab').forEach((b) => {
+      const on = b.dataset.story === pick;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    document.querySelectorAll('.dn-story-panel .dn-story').forEach((a) => { a.hidden = a.id !== 'story-' + pick; });
+  };
+  document.querySelectorAll('.dn-story-tab').forEach((b) => {
+    b.addEventListener('click', () => {
+      dnStory(b.dataset.story);
+      dash.setParams({ story: b.dataset.story === 'overall' ? null : b.dataset.story });
+    });
+    b.addEventListener('keydown', (e) => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const list = [...document.querySelectorAll('.dn-story-tab')];
+      const at = list.indexOf(b);
+      const next = list[(at + step + list.length) % list.length];
+      next.focus();
+      next.click();
+    });
+  });
+  dnStory(dash.params().story);
+  dash.onData(() => dnStory(dash.params().story));
+
+  (() => {
+    const X = window.dnExplore;
+    const qSel = document.getElementById('xq-select');
+    const bySel = document.getElementById('xby-select');
+    const fSel = document.getElementById('xf-select');
+    if (!X || !qSel || !bySel || !fSel) return;
+    const opt = (value, text) => { const o = document.createElement('option'); o.value = value; o.textContent = text; return o; };
+    const group = (label, children) => { const el = document.createElement('optgroup'); el.label = label; el.append(...children); return el; };
+    X.SECTIONS.forEach(([section, list]) => qSel.append(group(section, list.map((q) => opt(q.key, q.label)))));
+    bySel.append(opt('', 'No comparison'));
+    X.DIMS.forEach((d) => bySel.append(group(d.label, [opt('all:' + d.id, 'All groups side by side'), ...d.groups.map((gr) => opt(d.id + ':' + gr.id, gr.label + ' vs. everyone else'))])));
+    fSel.append(opt('', 'Everyone'));
+    X.FILTERS.filter(Boolean).forEach((id) => fSel.append(opt(id, X.GROUP.get(id).label)));
+
+    const setSel = (sel, value) => { const v = value ?? ''; if ([...sel.options].some((o) => o.value === v)) sel.value = v; };
+    const sync = () => {
+      const p = dash.params();
+      setSel(qSel, p.xq || X.DEFAULT_Q);
+      setSel(bySel, p.xby);
+      setSel(fSel, p.xf);
+    };
+    const put = (next) => { dash.setParams(next); sync(); };
+    [[qSel, 'xq'], [bySel, 'xby'], [fSel, 'xf']].forEach(([sel, key]) => {
+      sel.addEventListener('change', () => put({ [key]: sel.value || null }));
+    });
+    document.getElementById('x-reset')?.addEventListener('click', () => put({ xq: null, xby: null, xf: null }));
+    document.querySelectorAll('.dn-x-chip').forEach((b) => {
+      b.addEventListener('click', () => {
+        let next = {};
+        try { next = JSON.parse(b.dataset.params || '{}'); } catch (e) { return; }
+        put(next);
+        const target = document.getElementById(b.dataset.target || '');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    sync();
+    dash.onData(sync);
+  })();
+</script>
+<script>
+  dash.__start({ summary: 'data/summary.json' });
+</script>
+</body>
+</html>
